@@ -60,7 +60,7 @@ while ($c = $minhas_result->fetch_assoc()) {
 <nav class="navbar navbar-dark bg-dark px-4">
     <span class="navbar-brand">FocusStudy</span>
     <div>
-        <span class="text-white me-3">Olá, <?= $_SESSION['usuario'] ?></span>
+        <span class="text-white me-3">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
         <a href="../login/logout.php" class="btn btn-danger btn-sm">Sair</a>
     </div>
 </nav>
@@ -76,8 +76,8 @@ while ($c = $minhas_result->fetch_assoc()) {
             <?php endif ?>
 
             <form method="POST">
-                <input type="text"     name="nome"  class="form-control mb-3" value="<?= $usuario['nome'] ?>"  required>
-                <input type="email"    name="email" class="form-control mb-3" value="<?= $usuario['email'] ?>" required>
+                <input type="text"     name="nome"  class="form-control mb-3" value="<?= htmlspecialchars($usuario['nome']) ?>"  required>
+                <input type="email"    name="email" class="form-control mb-3" value="<?= htmlspecialchars($usuario['email']) ?>" required>
                 <input type="password" name="senha" class="form-control mb-3" placeholder="Nova senha (deixe em branco para manter)">
                 <div class="d-flex gap-2">
                     <button class="btn btn-primary">Salvar</button>

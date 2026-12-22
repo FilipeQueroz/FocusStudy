@@ -49,11 +49,11 @@ if (!$materia) {
         <div class="card-body text-center">
 
             <h4 class="mb-3">Excluir Matéria</h4>
-            <p>Tem certeza que deseja excluir <strong><?= $materia['nome'] ?></strong>?</p>
+            <p>Tem certeza que deseja excluir <strong><?= htmlspecialchars($materia['nome']) ?></strong>?</p>
 
             <div class="d-flex justify-content-center gap-3 mt-4">
                 <a href="listar.php"                              class="btn btn-secondary">Cancelar</a>
-                <a href="excluir.php?id=<?= $id ?>&confirmar=1"  class="btn btn-danger">Sim, excluir</a>
+                <a href="excluir.php?id=<?= (int) $id ?>&confirmar=1"  class="btn btn-danger">Sim, excluir</a>
             </div>
 
         </div>
