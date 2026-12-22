@@ -24,7 +24,7 @@ Projeto acadêmico desenvolvido em PHP e MySQL.
 
 ## Tecnologias
 
-- PHP 7.4 ou superior, com a extensão `mysqli`
+- PHP 7.4 ou superior, com as extensões `mysqli` e `fileinfo`
 - MySQL ou MariaDB
 - Bootstrap 5.3 (via CDN, requer internet)
 - JavaScript puro

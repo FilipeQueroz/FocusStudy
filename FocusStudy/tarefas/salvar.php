@@ -11,7 +11,7 @@ $usuario_id = $_SESSION['id_usuario'];
 $materia_id = $_POST['materia_id'] ?? null;
 $titulo     = $_POST['titulo'] ?? '';
 $prioridade = $_POST['prioridade'] ?? 'media';
-$prazo      = $_POST['prazo'] ?? null;
+$prazo      = ($_POST['prazo'] ?? '') ?: null;
 
 if (!$materia_id || !$titulo) {
     header("Location: criar.php");

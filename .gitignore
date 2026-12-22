@@ -1,0 +1,3 @@
+# Arquivos enviados pelos usuários
+FocusStudy/uploads/*
+!FocusStudy/uploads/.gitkeep
