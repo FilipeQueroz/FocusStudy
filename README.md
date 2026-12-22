@@ -36,13 +36,13 @@ Exemplo com o [XAMPP](https://www.apachefriends.org/); qualquer servidor com PHP
 1. Clone o repositório dentro da pasta `htdocs` do XAMPP:
 
    ```bash
-   git clone https://github.com/FilipeQueroz/FocusStudy-V1.git
+   git clone https://github.com/FilipeQueroz/FocusStudy.git
    ```
 
 2. Inicie o **Apache** e o **MySQL** no painel do XAMPP.
 3. No phpMyAdmin (<http://localhost/phpmyadmin>), abra **Importar** e selecione `modelos/bd.sql`. O script cria o banco `focusstudy`, as tabelas e as conquistas.
 4. Se o seu MySQL não usa `root` sem senha, ajuste as credenciais em `FocusStudy/config/conexao.php`.
-5. Acesse <http://localhost/FocusStudy-V1/FocusStudy/> e crie uma conta.
+5. Acesse <http://localhost/FocusStudy/FocusStudy/> e crie uma conta.
 
 O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para receber os arquivos das matérias.
 
