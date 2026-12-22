@@ -88,7 +88,7 @@ $resultado = $stmt->get_result();
             </td>
             <td>
                 <?php if ($sessoes->num_rows > 0): ?>
-                    <button class="btn btn-outline-info btn-sm" onclick="toggleAnotacoes(<?= $materia['id'] ?>)">
+                    <button class="btn btn-outline-info btn-sm" data-anotacoes="<?= $materia['id'] ?>">
                         Ver (<?= $sessoes->num_rows ?>)
                     </button>
                 <?php else: ?>
@@ -130,11 +130,7 @@ $resultado = $stmt->get_result();
 
 </div>
 
-<script>
-function toggleAnotacoes(id) {
-    document.getElementById('anotacoes-' + id).classList.toggle('d-none');
-}
-</script>
+<script src="../js/materias.js"></script>
 
 </body>
 </html>

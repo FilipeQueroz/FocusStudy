@@ -73,6 +73,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 ├── FocusStudy/          # Aplicação PHP
 │   ├── config/          # Conexão com o banco e regras das conquistas
 │   ├── dashboard/       # Painel, meta e sessões de estudo
+│   ├── js/              # JavaScript do cronômetro e das anotações
 │   ├── login/           # Login, autenticação e logout
 │   ├── materias/        # Cadastro, listagem e exclusão de matérias
 │   ├── tarefas/         # Criação e conclusão de tarefas

@@ -171,9 +171,9 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
         </div>
 
         <div class="d-flex gap-2 justify-content-center">
-            <button id="btn-start" class="btn btn-success"        onclick="startTimer()">Iniciar</button>
-            <button id="btn-pause" class="btn btn-warning d-none" onclick="pauseTimer()">Pausar</button>
-            <button id="btn-stop"  class="btn btn-danger  d-none" onclick="stopTimer()">Finalizar</button>
+            <button id="btn-start" class="btn btn-success">Iniciar</button>
+            <button id="btn-pause" class="btn btn-warning d-none">Pausar</button>
+            <button id="btn-stop"  class="btn btn-danger  d-none">Finalizar</button>
         </div>
 
         <form id="session-form" class="d-none mt-4" action="salvar_sessao.php" method="POST">
@@ -186,7 +186,7 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
             </div>
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">Salvar Sessão</button>
-                <button type="button" class="btn btn-secondary" onclick="cancelSession()">Cancelar</button>
+                <button type="button" id="btn-cancel" class="btn btn-secondary">Cancelar</button>
             </div>
         </form>
 
@@ -229,54 +229,7 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
 
 </div>
 
-<script>
-const el = id => document.getElementById(id);
-let interval, seconds = 0, running = false;
-
-function setVisible(ids, visible) {
-    ids.forEach(id => el(id).classList.toggle('d-none', !visible));
-}
-
-function tick() { seconds++; updateDisplay(); }
-
-function startTimer() {
-    running = true;
-    el('materia_select').disabled = true;
-    setVisible(['btn-pause', 'btn-stop'], true);
-    setVisible(['btn-start'], false);
-    interval = setInterval(tick, 1000);
-}
-
-function pauseTimer() {
-    running = !running;
-    running ? (interval = setInterval(tick, 1000)) : clearInterval(interval);
-    el('btn-pause').textContent = running ? 'Pausar' : 'Continuar';
-}
-
-function stopTimer() {
-    clearInterval(interval);
-    running = false;
-    el('form_materia_id').value  = el('materia_select').value;
-    el('form_duracao_min').value = Math.max(1, Math.floor(seconds / 60));
-    setVisible(['btn-start', 'btn-pause', 'btn-stop'], false);
-    setVisible(['session-form'], true);
-}
-
-function cancelSession() {
-    seconds = 0; running = false;
-    clearInterval(interval);
-    updateDisplay();
-    el('materia_select').disabled = false;
-    setVisible(['btn-start'], true);
-    setVisible(['btn-pause', 'btn-stop', 'session-form'], false);
-}
-
-function updateDisplay() {
-    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-    const s = String(seconds % 60).padStart(2, '0');
-    el('timer-display').textContent = `${m}:${s}`;
-}
-</script>
+<script src="../js/dashboard.js"></script>
 
 </body>
 </html>
