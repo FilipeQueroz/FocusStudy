@@ -22,6 +22,26 @@ Projeto acadêmico desenvolvido em PHP e MySQL.
 | Anotador | Salvar 5 sessões com anotação |
 | Meta Atingida | Atingir a meta de horas |
 
+## Telas
+
+Imagens com dados de exemplo.
+
+**Dashboard:** horas, meta, cronômetro e tarefas.
+
+![Dashboard com total de horas, progresso da meta, cronômetro e tarefas](docs/telas/dashboard.png)
+
+**Matérias:** horas, arquivo e anotações das sessões.
+
+![Lista de matérias com as anotações de uma sessão abertas](docs/telas/materias.png)
+
+**Configurações e conquistas**
+
+![Dados da conta e conquistas desbloqueadas](docs/telas/configuracoes.png)
+
+**Login**
+
+![Tela de login](docs/telas/login.png)
+
 ## Tecnologias
 
 - PHP 7.4 ou superior, com as extensões `mysqli` e `fileinfo`
@@ -59,6 +79,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 │   ├── uploads/         # Arquivos enviados pelos usuários
 │   ├── usuarios/        # Cadastro, configurações e conquistas
 │   └── index.php        # Entrada (redireciona para o login)
+├── docs/telas/          # Imagens usadas neste README
 ├── modelos/
 │   ├── bd.sql           # Script do banco de dados
 │   ├── Conceitual_1.brM3  # Modelo conceitual (brModelo)
