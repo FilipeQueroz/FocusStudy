@@ -14,9 +14,15 @@ Sistema web em PHP e MySQL, com tarefas, anotações e conquistas.</p>
 
 <p align="center"><b>Português</b> · <a href="readme/README.en.md">English</a></p>
 
-<p align="center"><a href="#recursos">Recursos</a> · <a href="#veja-funcionando">Veja funcionando</a> · <a href="#como-executar">Como executar</a> · <a href="readme/README.md">Documentação completa</a></p>
+<p align="center"><a href="#recursos">Recursos</a> · <a href="#veja-funcionando">Veja funcionando</a> · <a href="#conquistas">Conquistas</a> · <a href="#como-executar">Como executar</a> · <a href="#problemas-comuns">Problemas comuns</a> · <a href="readme/README.md">Documentação</a></p>
 
 <p align="center"><img src="docs/previa/hero.png" alt="Painel do FocusStudy com total de horas, matérias estudadas, meta e barra de progresso"></p>
+
+## Sobre o projeto
+
+O FocusStudy reúne em um só lugar o que costuma ficar espalhado em cadernos, planilhas e aplicativos: as matérias, o tempo dedicado a cada uma, as tarefas e o que foi visto em cada sessão. Cada pessoa tem a própria conta e vê apenas os seus dados.
+
+Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de back-end, para praticar cadastro, consulta, alteração e exclusão de dados, sessões de usuário e modelagem de banco de dados.
 
 ## Recursos
 
@@ -35,24 +41,117 @@ Sistema web em PHP e MySQL, com tarefas, anotações e conquistas.</p>
   </tr>
 </table>
 
+- **Conta:** cadastro, login por sessão e edição de nome, e-mail e senha.
+- **Matérias:** podem começar com as horas que você já estudou e ter um arquivo JPEG, PNG ou PDF. A exclusão pede confirmação.
+- **Horas:** o total soma as horas informadas no cadastro das matérias e as sessões cronometradas.
+- **Tarefas:** ficam ordenadas pelo prazo e saem da lista quando concluídas.
+
+## Como funciona
+
+1. **Crie sua conta** e entre no sistema.
+2. **Cadastre suas matérias**, com as horas já estudadas e um arquivo de apoio, se quiser.
+3. **Defina sua meta** de horas no painel.
+4. **Inicie o cronômetro**, escolhendo a matéria. Ao finalizar, anote o que estudou.
+5. **Acompanhe o progresso** da meta, as tarefas pendentes e as conquistas.
+
 ## Veja funcionando
 
 Uma sessão de estudo do início ao fim, com o tempo acelerado:
 
 <p align="center"><img src="docs/previa/demo.gif" alt="Animação: iniciar o cronômetro, finalizar a sessão, escrever uma anotação, salvar e abrir a lista de matérias"></p>
 
+## Conquistas
+
+| Conquista | Como desbloquear |
+| --- | --- |
+| 🏆 Primeira Sessão | Registrar a primeira sessão de estudo |
+| 🏆 5 Horas Estudadas | Acumular 5 horas |
+| 🏆 20 Horas Estudadas | Acumular 20 horas |
+| 🏆 Tarefa Concluída | Concluir a primeira tarefa |
+| 🏆 Anotador | Salvar 5 sessões com anotação |
+| 🏆 Meta Atingida | Atingir a meta de horas |
+
+As conquistas obtidas aparecem em **Configurações**, com a data em que foram desbloqueadas.
+
+## Tecnologias
+
+| Camada | Tecnologia | Uso |
+| --- | --- | --- |
+| Back-end | PHP 7.4 ou superior | Páginas, sessões e regras das conquistas |
+| Banco de dados | MySQL ou MariaDB | Usuários, matérias, sessões, tarefas e conquistas |
+| Interface | Bootstrap 5.3 | Layout responsivo e componentes |
+| Interação | JavaScript puro | Cronômetro e exibição das anotações |
+
 ## Como executar
 
-1. Clone o repositório dentro da pasta `htdocs` do [XAMPP](https://www.apachefriends.org/):
+**Você precisa de:** [Git](https://git-scm.com/), internet para carregar o Bootstrap e o [XAMPP](https://www.apachefriends.org/), que já inclui PHP e banco de dados. Outro servidor com PHP (extensões `mysqli` e `fileinfo`) e MySQL também serve.
+
+1. Clone o repositório dentro da pasta `htdocs` do XAMPP:
 
    ```bash
    git clone https://github.com/FilipeQueroz/FocusStudy.git
    ```
 
-2. Inicie o **Apache** e o **MySQL** e importe `modelos/bd.sql` no phpMyAdmin.
-3. Acesse <http://localhost/FocusStudy/FocusStudy/> e crie uma conta.
+2. Inicie o **Apache** e o **MySQL** no painel do XAMPP.
+3. No phpMyAdmin (<http://localhost/phpmyadmin>), abra **Importar** e selecione `modelos/bd.sql`. O script cria o banco, as tabelas e as conquistas.
+4. Se o seu MySQL não usa `root` sem senha, ajuste as credenciais em `FocusStudy/config/conexao.php`.
+5. Acesse <http://localhost/FocusStudy/FocusStudy/> e crie uma conta.
 
-Requisitos, configuração do banco e estrutura do projeto estão na [documentação completa](readme/README.md).
+## Banco de dados
+
+```mermaid
+erDiagram
+    usuarios ||--o{ materias : "cadastra"
+    usuarios ||--o{ sessoes_estudo : "registra"
+    materias ||--o{ sessoes_estudo : "recebe"
+    materias ||--o{ tarefas : "possui"
+    materias ||--o{ anotacoes : "possui"
+    usuarios ||--o{ usuario_conquistas : "obtém"
+    conquistas ||--o{ usuario_conquistas : "é obtida em"
+```
+
+O script está em [`modelos/bd.sql`](modelos/bd.sql), e os modelos conceitual e lógico, feitos no brModelo, estão na mesma pasta. A tabela `anotacoes` faz parte do modelo, mas a aplicação ainda não a usa: as anotações ficam em `sessoes_estudo`.
+
+## Segurança
+
+- As senhas são guardadas com hash (`password_hash`), nunca em texto puro.
+- As consultas com dados do usuário usam comandos preparados, contra injeção de SQL.
+- Os textos digitados são tratados antes de aparecer na página, contra a execução de código HTML.
+- O tipo dos arquivos enviados é verificado pelo conteúdo, e eles são salvos com nomes aleatórios.
+
+> [!WARNING]
+> A configuração padrão é para uso local. Antes de publicar na internet, use um usuário com senha no MySQL e adicione proteção contra CSRF às ações do sistema.
+
+## Problemas comuns
+
+<details>
+<summary><b>Aparece um erro de conexão com o banco</b></summary>
+
+Confira se o MySQL está iniciado no XAMPP, se `modelos/bd.sql` foi importado e se o usuário e a senha em `FocusStudy/config/conexao.php` estão corretos.
+</details>
+
+<details>
+<summary><b>A página não é encontrada (erro 404)</b></summary>
+
+O endereço segue o nome da pasta em `htdocs`. Se ela se chama `FocusStudy`, use `http://localhost/FocusStudy/FocusStudy/`: a primeira parte é o repositório, e a segunda, a aplicação.
+</details>
+
+<details>
+<summary><b>A página abre sem cores nem formatação</b></summary>
+
+O Bootstrap é carregado da internet. Verifique a conexão e recarregue a página.
+</details>
+
+<details>
+<summary><b>O arquivo da matéria não foi salvo</b></summary>
+
+São aceitos apenas JPEG, PNG e PDF. Se a matéria foi criada sem o arquivo, ele pode ser maior que o limite do PHP: aumente `upload_max_filesize` e `post_max_size` no `php.ini` e reinicie o Apache. O servidor também precisa de permissão de escrita em `FocusStudy/uploads/`.
+</details>
+
+## Documentação
+
+- [Documentação em português](readme/README.md): estrutura de pastas, tabelas do banco e mais telas.
+- [Documentation in English](readme/README.en.md)
 
 ## Autores
 

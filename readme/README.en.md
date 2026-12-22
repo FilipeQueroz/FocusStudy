@@ -14,10 +14,18 @@ A PHP and MySQL web app with tasks, notes and achievements.</p>
 
 <p align="center"><a href="../README.md">Português</a> · <b>English</b></p>
 
+<p align="center"><a href="#features">Features</a> · <a href="#see-it-in-action">See it in action</a> · <a href="#achievements">Achievements</a> · <a href="#getting-started">Getting started</a> · <a href="#troubleshooting">Troubleshooting</a></p>
+
 <p align="center"><img src="../docs/previa/hero.png" alt="FocusStudy dashboard with total hours, subjects studied, goal and progress bar"></p>
 
 > [!NOTE]
-> This is an academic project. The app's interface is available in Portuguese only.
+> The app's interface is available in Portuguese only.
+
+## About
+
+FocusStudy brings together what usually ends up scattered across notebooks, spreadsheets and apps: your subjects, the time spent on each one, your tasks and what you covered in every session. Each person has their own account and sees only their own data.
+
+It was built as an academic project with PHP and MySQL, without a back-end framework, to practice creating, reading, updating and deleting data, user sessions and database modeling.
 
 ## Features
 
@@ -36,16 +44,18 @@ A PHP and MySQL web app with tasks, notes and achievements.</p>
   </tr>
 </table>
 
-User accounts include sign-up, session-based login, hashed passwords, and editing of name, email and password.
+- **Account:** sign-up, session-based login, and editing of name, email and password.
+- **Subjects:** can start with the hours you have already studied. Deleting one asks for confirmation.
+- **Hours:** the total adds the hours entered when creating subjects to the timed sessions.
+- **Tasks:** sorted by due date and removed from the list once completed.
 
-| Achievement | How to unlock it |
-| --- | --- |
-| Primeira Sessão (First Session) | Record your first study session |
-| 5 Horas Estudadas (5 Hours Studied) | Reach 5 hours in total |
-| 20 Horas Estudadas (20 Hours Studied) | Reach 20 hours in total |
-| Tarefa Concluída (Task Completed) | Complete your first task |
-| Anotador (Note Taker) | Save 5 sessions with a note |
-| Meta Atingida (Goal Reached) | Reach your hours goal |
+## How it works
+
+1. **Create an account** and log in.
+2. **Add your subjects**, with the hours already studied and a supporting file if you like.
+3. **Set your hours goal** on the dashboard.
+4. **Start the timer** after choosing a subject. When you finish, write down what you studied.
+5. **Follow your progress** towards the goal, your pending tasks and your achievements.
 
 ## See it in action
 
@@ -53,16 +63,31 @@ A study session from start to finish, with time sped up:
 
 <p align="center"><img src="../docs/previa/demo.gif" alt="Animation: starting the timer, finishing the session, writing a note, saving it and opening the subject list"></p>
 
+## Achievements
+
+| Achievement | How to unlock it |
+| --- | --- |
+| 🏆 Primeira Sessão (First Session) | Record your first study session |
+| 🏆 5 Horas Estudadas (5 Hours Studied) | Reach 5 hours in total |
+| 🏆 20 Horas Estudadas (20 Hours Studied) | Reach 20 hours in total |
+| 🏆 Tarefa Concluída (Task Completed) | Complete your first task |
+| 🏆 Anotador (Note Taker) | Save 5 sessions with a note |
+| 🏆 Meta Atingida (Goal Reached) | Reach your hours goal |
+
+Unlocked achievements appear under **Configurações** (Settings), with the date you earned them.
+
 ## Tech stack
 
-- PHP 7.4 or later, with the `mysqli` and `fileinfo` extensions
-- MySQL or MariaDB
-- Bootstrap 5.3 (loaded from a CDN, requires internet access)
-- Vanilla JavaScript
+| Layer | Technology | Used for |
+| --- | --- | --- |
+| Back end | PHP 7.4 or later | Pages, sessions and achievement rules |
+| Database | MySQL or MariaDB | Users, subjects, sessions, tasks and achievements |
+| Interface | Bootstrap 5.3 | Responsive layout and components |
+| Interaction | Vanilla JavaScript | Timer and showing notes |
 
 ## Getting started
 
-These steps use [XAMPP](https://www.apachefriends.org/); any server with PHP and MySQL works.
+**You need:** [Git](https://git-scm.com/), internet access to load Bootstrap, and [XAMPP](https://www.apachefriends.org/), which already includes PHP and a database. Any other server with PHP (`mysqli` and `fileinfo` extensions) and MySQL also works.
 
 1. Clone the repository into XAMPP's `htdocs` folder:
 
@@ -74,8 +99,6 @@ These steps use [XAMPP](https://www.apachefriends.org/); any server with PHP and
 3. In phpMyAdmin (<http://localhost/phpmyadmin>), open **Import** and select `modelos/bd.sql`. The script creates the `focusstudy` database, its tables and the achievements.
 4. If your MySQL does not use `root` with an empty password, update the credentials in `FocusStudy/config/conexao.php`.
 5. Open <http://localhost/FocusStudy/FocusStudy/> and create an account.
-
-The server needs write permission on `FocusStudy/uploads/` to store subject files.
 
 ## Project structure
 
@@ -107,15 +130,62 @@ The server needs write permission on `FocusStudy/uploads/` to store subject file
 
 ## Database
 
+```mermaid
+erDiagram
+    usuarios ||--o{ materias : "adds"
+    usuarios ||--o{ sessoes_estudo : "records"
+    materias ||--o{ sessoes_estudo : "has"
+    materias ||--o{ tarefas : "has"
+    materias ||--o{ anotacoes : "has"
+    usuarios ||--o{ usuario_conquistas : "earns"
+    conquistas ||--o{ usuario_conquistas : "earned in"
+```
+
 | Table | Contents |
 | --- | --- |
 | `usuarios` | Accounts and hours goal |
 | `materias` | Each user's subjects |
 | `sessoes_estudo` | Duration, date and note of each session |
 | `tarefas` | Tasks for each subject |
-| `anotacoes` | Part of the data model, not used by the app yet |
+| `anotacoes` | Part of the data model, not used by the app yet (notes are stored in `sessoes_estudo`) |
 | `conquistas` | Available achievements |
 | `usuario_conquistas` | Achievements earned by each user (many-to-many) |
+
+## Security
+
+- Passwords are stored as hashes (`password_hash`), never as plain text.
+- Queries with user data use prepared statements, against SQL injection.
+- Text typed by users is escaped before being displayed, against HTML code execution.
+- Uploaded files are checked by content and saved under random names.
+
+> [!WARNING]
+> The default configuration is for local use. Before publishing online, use a MySQL user with a password and add CSRF protection to the app's actions.
+
+## Troubleshooting
+
+<details>
+<summary><b>I get a database connection error</b></summary>
+
+Check that MySQL is running in XAMPP, that `modelos/bd.sql` was imported, and that the user and password in `FocusStudy/config/conexao.php` are correct.
+</details>
+
+<details>
+<summary><b>The page is not found (404 error)</b></summary>
+
+The address follows the folder name in `htdocs`. If it is called `FocusStudy`, use `http://localhost/FocusStudy/FocusStudy/`: the first part is the repository and the second is the app.
+</details>
+
+<details>
+<summary><b>The page opens without colors or formatting</b></summary>
+
+Bootstrap is loaded from the internet. Check your connection and reload the page.
+</details>
+
+<details>
+<summary><b>The subject's file was not saved</b></summary>
+
+Only JPEG, PNG and PDF are accepted. If the subject was created without its file, the file may exceed PHP's limit: increase `upload_max_filesize` and `post_max_size` in `php.ini` and restart Apache. The server also needs write permission on `FocusStudy/uploads/`.
+</details>
 
 ## Authors
 
