@@ -134,7 +134,7 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
     <div class="card shadow-sm mt-4"><div class="card-body">
         <h5>Definir Meta de Horas</h5>
         <form method="POST" class="d-flex gap-2 mt-2">
-            <input type="number" name="meta_horas" class="form-control w-auto"
+            <input type="number" name="meta_horas" class="form-control w-auto" style="min-width:0"
                    placeholder="Ex: 20" value="<?= $meta ?>" min="1" required>
             <button class="btn btn-primary">Salvar</button>
         </form>
