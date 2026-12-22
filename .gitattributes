@@ -1,0 +1,3 @@
+# Linguagens exibidas pelo GitHub
+*.php linguist-language=PHP
+*.sql linguist-language=SQL linguist-detectable
