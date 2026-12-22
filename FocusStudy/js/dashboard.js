@@ -36,6 +36,7 @@ function cancelSession() {
     clearInterval(interval);
     updateDisplay();
     el('materia_select').disabled = false;
+    el('btn-pause').textContent = 'Pausar';
     setVisible(['btn-start'], true);
     setVisible(['btn-pause', 'btn-stop', 'session-form'], false);
 }
