@@ -2,6 +2,7 @@
 //SESSION E CONSULTAS INICIAIS
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 include('../config/conquistas.php');
 
 if (!isset($_SESSION['usuario'])) {
@@ -14,6 +15,7 @@ $id = $_SESSION['id_usuario'];
 //ALTERAÇÃO DE META DE HORAS SEMANAIS
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verificar();
     $meta = $_POST['meta_horas'] ?? 0;
     $s = $conexao->prepare("UPDATE usuarios SET meta_horas_semana = ? WHERE id = ?");
     $s->bind_param("ii", $meta, $id);
@@ -134,6 +136,7 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
     <div class="card shadow-sm mt-4"><div class="card-body">
         <h5>Definir Meta de Horas</h5>
         <form method="POST" class="d-flex gap-2 mt-2">
+            <?= csrf_campo() ?>
             <input type="number" name="meta_horas" class="form-control w-auto" style="min-width:0"
                    placeholder="Ex: 20" value="<?= $meta ?>" min="1" required>
             <button class="btn btn-primary">Salvar</button>
@@ -177,6 +180,7 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
         </div>
 
         <form id="session-form" class="d-none mt-4" action="salvar_sessao.php" method="POST">
+            <?= csrf_campo() ?>
             <input type="hidden" name="materia_id"  id="form_materia_id">
             <input type="hidden" name="duracao_min" id="form_duracao_min">
             <div class="mb-3">
@@ -217,7 +221,11 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
                     </div>
                     <div class="d-flex gap-2 align-items-center">
                         <span class="badge bg-<?= $prioridade_cor ?>"><?= ucfirst($tarefa['prioridade']) ?></span>
-                        <a href="../tarefas/marcar.php?id=<?= $tarefa['id'] ?>&concluir=1" class="btn btn-sm btn-success">✓</a>
+                        <form action="../tarefas/marcar.php" method="POST">
+                            <?= csrf_campo() ?>
+                            <input type="hidden" name="id" value="<?= $tarefa['id'] ?>">
+                            <button type="submit" class="btn btn-sm btn-success" aria-label="Concluir tarefa">✓</button>
+                        </form>
                     </div>
                 </div>
                 <?php endwhile ?>

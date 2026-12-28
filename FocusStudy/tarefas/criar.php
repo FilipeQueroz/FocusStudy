@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -40,6 +41,7 @@ $materias = $materias_stmt->get_result();
             <h3 class="mb-4">Nova Tarefa</h3>
 
             <form action="salvar.php" method="POST">
+                <?= csrf_campo() ?>
 
                 <div class="mb-3">
                     <label class="form-label">Matéria</label>

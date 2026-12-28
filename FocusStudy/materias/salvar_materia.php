@@ -1,11 +1,14 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
     exit;
 }
+
+csrf_verificar();
 
 //INCLUSÃO DE MATÉRIA
 $nome       = $_POST['nome']  ?? '';

@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 include('../config/conquistas.php');
 
 if (!isset($_SESSION['usuario'])) {
@@ -8,9 +9,10 @@ if (!isset($_SESSION['usuario'])) {
     exit;
 }
 
+csrf_verificar();
+
 $usuario_id = $_SESSION['id_usuario'];
-$tarefa_id  = $_GET['id'] ?? null;
-$concluir   = $_GET['concluir'] ?? false;
+$tarefa_id  = $_POST['id'] ?? null;
 
 if (!$tarefa_id) {
     header("Location: ../dashboard/index.php");
@@ -30,13 +32,11 @@ if ($validacao->get_result()->num_rows === 0) {
     exit;
 }
 
-if ($concluir) {
-    $stmt = $conexao->prepare("UPDATE tarefas SET status = 'feita' WHERE id = ?");
-    $stmt->bind_param("i", $tarefa_id);
-    $stmt->execute();
-    
-    verificar_conquistas($conexao, $usuario_id);
-}
+$stmt = $conexao->prepare("UPDATE tarefas SET status = 'feita' WHERE id = ?");
+$stmt->bind_param("i", $tarefa_id);
+$stmt->execute();
+
+verificar_conquistas($conexao, $usuario_id);
 
 header("Location: ../dashboard/index.php");
 exit;

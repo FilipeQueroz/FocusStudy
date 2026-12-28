@@ -75,7 +75,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 ```text
 .
 ├── FocusStudy/          # Aplicação PHP
-│   ├── config/          # Conexão com o banco e regras das conquistas
+│   ├── config/          # Conexão com o banco, proteção CSRF e regras das conquistas
 │   ├── dashboard/       # Painel, meta e sessões de estudo
 │   ├── js/              # JavaScript do cronômetro e das anotações
 │   ├── login/           # Login, autenticação e logout

@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -12,6 +13,7 @@ $sucesso = false;
 
 //ALTERAÇÃO DE DADOS DO USUÁRIO
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verificar();
     $nome  = $_POST['nome']  ?? '';
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
@@ -76,6 +78,7 @@ while ($c = $minhas_result->fetch_assoc()) {
             <?php endif ?>
 
             <form method="POST">
+                <?= csrf_campo() ?>
                 <input type="text"     name="nome"  class="form-control mb-3" value="<?= htmlspecialchars($usuario['nome']) ?>"  required>
                 <input type="email"    name="email" class="form-control mb-3" value="<?= htmlspecialchars($usuario['email']) ?>" required>
                 <input type="password" name="senha" class="form-control mb-3" placeholder="Nova senha (deixe em branco para manter)">

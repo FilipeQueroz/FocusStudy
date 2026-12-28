@@ -118,9 +118,10 @@ O script está em [`modelos/bd.sql`](modelos/bd.sql), e os modelos conceitual e 
 - As consultas com dados do usuário usam comandos preparados, contra injeção de SQL.
 - Os textos digitados são tratados antes de aparecer na página, contra a execução de código HTML.
 - O tipo dos arquivos enviados é verificado pelo conteúdo, e eles são salvos com nomes aleatórios.
+- As ações que alteram dados da conta exigem um código secreto da sessão, contra CSRF (ações disparadas por outro site).
 
 > [!WARNING]
-> A configuração padrão é para uso local. Antes de publicar na internet, use um usuário com senha no MySQL e adicione proteção contra CSRF às ações do sistema.
+> A configuração padrão é para uso local. Antes de publicar na internet, use um usuário com senha no MySQL e ative o HTTPS.
 
 ## Problemas comuns
 

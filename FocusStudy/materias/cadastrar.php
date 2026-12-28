@@ -1,5 +1,6 @@
 <?php
 session_start();
+include('../config/csrf.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -24,6 +25,7 @@ if (!isset($_SESSION['usuario'])) {
             <h2>Adicionar Matéria</h2>
 
             <form action="salvar_materia.php" method="POST" enctype="multipart/form-data">
+                <?= csrf_campo() ?>
 
                 <div class="mb-3">
                     <label>Nome da Matéria</label>

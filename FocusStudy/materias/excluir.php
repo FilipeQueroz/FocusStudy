@@ -1,14 +1,15 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
     exit;
 }
 
-$id         = $_GET['id']       ?? null;
-$confirmado = $_GET['confirmar'] ?? false;
+$confirmado = $_SERVER['REQUEST_METHOD'] === 'POST';
+$id         = $confirmado ? ($_POST['id'] ?? null) : ($_GET['id'] ?? null);
 $id_usuario = $_SESSION['id_usuario'];
 
 if (!$id) {
@@ -17,6 +18,7 @@ if (!$id) {
 }
 
 if ($confirmado) {
+    csrf_verificar();
     $stmt = $conexao->prepare("DELETE FROM materias WHERE id = ? AND usuario_id = ?");
     $stmt->bind_param("ii", $id, $id_usuario);
     $stmt->execute();
@@ -52,8 +54,12 @@ if (!$materia) {
             <p>Tem certeza que deseja excluir <strong><?= htmlspecialchars($materia['nome']) ?></strong>?</p>
 
             <div class="d-flex justify-content-center gap-3 mt-4">
-                <a href="listar.php"                              class="btn btn-secondary">Cancelar</a>
-                <a href="excluir.php?id=<?= (int) $id ?>&confirmar=1"  class="btn btn-danger">Sim, excluir</a>
+                <a href="listar.php" class="btn btn-secondary">Cancelar</a>
+                <form action="excluir.php" method="POST">
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="id" value="<?= (int) $id ?>">
+                    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+                </form>
             </div>
 
         </div>

@@ -105,7 +105,7 @@ Unlocked achievements appear under **Configurações** (Settings), with the date
 ```text
 .
 ├── FocusStudy/          # PHP application
-│   ├── config/          # Database connection and achievement rules
+│   ├── config/          # Database connection, CSRF protection and achievement rules
 │   ├── dashboard/       # Dashboard, goal and study sessions
 │   ├── js/              # JavaScript for the timer and notes
 │   ├── login/           # Login, authentication and logout
@@ -157,9 +157,10 @@ erDiagram
 - Queries with user data use prepared statements, against SQL injection.
 - Text typed by users is escaped before being displayed, against HTML code execution.
 - Uploaded files are checked by content and saved under random names.
+- Actions that change account data require a secret session token, against CSRF (actions triggered by another site).
 
 > [!WARNING]
-> The default configuration is for local use. Before publishing online, use a MySQL user with a password and add CSRF protection to the app's actions.
+> The default configuration is for local use. Before publishing online, use a MySQL user with a password and enable HTTPS.
 
 ## Troubleshooting
 

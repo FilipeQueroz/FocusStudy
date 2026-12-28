@@ -1,12 +1,15 @@
 <?php
 session_start();
 include('../config/conexao.php');
+include('../config/csrf.php');
 include('../config/conquistas.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
     exit;
 }
+
+csrf_verificar();
 
 $usuario_id  = $_SESSION['id_usuario'];
 $materia_id  = $_POST['materia_id']  ?? null;
