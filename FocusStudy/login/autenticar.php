@@ -21,6 +21,9 @@ if (!password_verify($senha, $usuario['senha'])) {
     exit;
 }
 
+// Troca o código da sessão no login, contra sequestro de sessão
+session_regenerate_id(true);
+
 $_SESSION['usuario']    = $usuario['nome'];
 $_SESSION['id_usuario'] = $usuario['id'];
 

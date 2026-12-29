@@ -97,6 +97,8 @@ As conquistas obtidas aparecem em **Configurações**, com a data em que foram d
 4. Se o seu MySQL não usa `root` sem senha, ajuste as credenciais em `FocusStudy/config/conexao.php`.
 5. Acesse <http://localhost/FocusStudy/FocusStudy/> e crie uma conta.
 
+Para colocar o sistema na internet, siga o guia [Como hospedar](docs/hospedagem.md).
+
 ## Banco de dados
 
 ```mermaid

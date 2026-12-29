@@ -100,6 +100,8 @@ Unlocked achievements appear under **Configurações** (Settings), with the date
 4. If your MySQL does not use `root` with an empty password, update the credentials in `FocusStudy/config/conexao.php`.
 5. Open <http://localhost/FocusStudy/FocusStudy/> and create an account.
 
+To put the app online, follow the [hosting guide](../docs/hospedagem.md) (in Portuguese).
+
 ## Project structure
 
 ```text
@@ -115,6 +117,7 @@ Unlocked achievements appear under **Configurações** (Settings), with the date
 │   ├── usuarios/        # Sign-up, settings and achievements
 │   └── index.php        # Entry point (redirects to login)
 ├── docs/
+│   ├── hospedagem.md    # Hosting guide (in Portuguese)
 │   ├── logo.svg         # Project logo
 │   ├── previa/          # Preview images and animation
 │   └── telas/           # Images for the Portuguese documentation

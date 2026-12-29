@@ -85,6 +85,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 │   ├── usuarios/        # Cadastro, configurações e conquistas
 │   └── index.php        # Entrada (redireciona para o login)
 ├── docs/
+│   ├── hospedagem.md    # Como colocar o sistema na internet
 │   ├── logo.svg         # Logo do projeto
 │   ├── previa/          # Imagens e animação da página inicial
 │   └── telas/           # Imagens desta documentação

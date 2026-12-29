@@ -1,3 +1,7 @@
 # Arquivos enviados pelos usuários
 FocusStudy/uploads/*
 !FocusStudy/uploads/.gitkeep
+!FocusStudy/uploads/index.html
+
+# Dados do banco na hospedagem
+FocusStudy/config/conexao.local.php
