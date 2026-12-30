@@ -1,5 +1,5 @@
 <?php
-session_start();
+include('../config/sessao.php');
 include('../config/conexao.php');
 
 if (!isset($_SESSION['usuario'])) {
@@ -19,30 +19,34 @@ $resultado = $stmt->get_result();
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Matérias - FocusStudy</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="../css/estilo.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-dark bg-dark px-3 px-md-4 flex-nowrap barra-topo">
     <span class="navbar-brand">FocusStudy</span>
-    <div>
-        <span class="text-white me-3">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="usuario text-white text-truncate">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
         <a href="../login/logout.php" class="btn btn-danger btn-sm">Sair</a>
     </div>
 </nav>
 
-<div class="container mt-5">
+<div class="container mt-3 mt-md-5 mb-5">
 
-    <div class="d-flex justify-content-between mb-3">
-        <h2>Matérias</h2>
-        <div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="mb-0">Matérias</h2>
+        <div class="d-flex gap-2">
             <a href="../dashboard/index.php" class="btn btn-secondary">Dashboard</a>
             <a href="cadastrar.php"          class="btn btn-primary">Nova Matéria</a>
         </div>
     </div>
 
-    <table class="table table-bordered bg-white">
+    <table class="table table-bordered bg-white tabela-cartoes">
+        <thead>
         <tr>
             <th>Nome</th>
             <th>Suas Horas</th>
@@ -50,8 +54,8 @@ $resultado = $stmt->get_result();
             <th>Anotações de Sessão</th>
             <th>Ações</th>
         </tr>
-
-        
+        </thead>
+        <tbody>
         <?php while ($materia = $resultado->fetch_assoc()):
 
         //CONSULTA PARA HORAS DE SESSÕES E ANOTAÇÕES POR MATÉRIA
@@ -77,16 +81,16 @@ $resultado = $stmt->get_result();
         ?>
 
         <tr>
-            <td><?= htmlspecialchars($materia['nome']) ?></td>
-            <td><?= $horas_total ?>h</td>
-            <td>
+            <td class="titulo-cartao quebra-texto"><?= htmlspecialchars($materia['nome']) ?></td>
+            <td data-rotulo="Suas horas"><?= $horas_total ?>h</td>
+            <td data-rotulo="Arquivo">
                 <?php if ($materia['conteudo']): ?>
-                    <a href="../uploads/<?= htmlspecialchars($materia['conteudo']) ?>" target="_blank" class="btn btn-success btn-sm">Abrir</a>
+                    <a href="arquivo.php?id=<?= $materia['id'] ?>" target="_blank" class="btn btn-success btn-sm">Abrir</a>
                 <?php else: ?>
                     Sem arquivo
                 <?php endif ?>
             </td>
-            <td>
+            <td data-rotulo="Anotações">
                 <?php if ($sessoes->num_rows > 0): ?>
                     <button class="btn btn-outline-info btn-sm" data-anotacoes="<?= $materia['id'] ?>">
                         Ver (<?= $sessoes->num_rows ?>)
@@ -95,13 +99,13 @@ $resultado = $stmt->get_result();
                     <span class="text-muted">Sem anotações</span>
                 <?php endif ?>
             </td>
-            <td>
+            <td data-rotulo="Ações">
                 <a href="excluir.php?id=<?= $materia['id'] ?>" class="btn btn-danger btn-sm">Excluir</a>
             </td>
         </tr>
 
         <?php if ($sessoes->num_rows > 0): ?>
-        <tr id="anotacoes-<?= $materia['id'] ?>" class="d-none">
+        <tr id="anotacoes-<?= $materia['id'] ?>" class="linha-anotacoes d-none">
             <td colspan="5" class="p-0">
                 <table class="table table-sm mb-0">
                     <thead class="table-light">
@@ -116,7 +120,7 @@ $resultado = $stmt->get_result();
                         <tr>
                             <td><?= date('d/m/Y', strtotime($sessao['data'])) ?></td>
                             <td><?= $sessao['duracao_min'] ?> min</td>
-                            <td><?= htmlspecialchars($sessao['anotacao']) ?></td>
+                            <td class="quebra-texto"><?= htmlspecialchars($sessao['anotacao']) ?></td>
                         </tr>
                         <?php endwhile ?>
                     </tbody>
@@ -126,6 +130,7 @@ $resultado = $stmt->get_result();
         <?php endif ?>
 
         <?php endwhile ?>
+        </tbody>
     </table>
 
 </div>

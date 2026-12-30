@@ -66,6 +66,13 @@ CREATE TABLE usuario_conquistas (
     FOREIGN KEY (conquista_id) REFERENCES conquistas(id) ON DELETE CASCADE
 );
 
+CREATE TABLE tentativas_login (
+    id        INT      AUTO_INCREMENT PRIMARY KEY,
+    chave     CHAR(64) NOT NULL,
+    criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    INDEX (chave, criado_em)
+);
+
 INSERT INTO conquistas (nome, descricao, icone) VALUES
     ('Primeira Sessão',    'Registrou sua primeira sessão de estudo',  'star'),
     ('5 Horas Estudadas',  'Acumulou 5 horas de estudo no total',      'clock'),

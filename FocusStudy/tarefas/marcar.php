@@ -1,5 +1,5 @@
 <?php
-session_start();
+include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
 include('../config/conquistas.php');

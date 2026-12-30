@@ -1,27 +1,40 @@
 <?php
+include('../config/sessao.php');
 include('../config/conexao.php');
+include('../config/csrf.php');
 
-$nome  = $_POST['nome']  ?? '';
-$email = $_POST['email'] ?? '';
-$senha = password_hash($_POST['senha'] ?? '', PASSWORD_DEFAULT);
+csrf_verificar();
 
-$check = $conexao->prepare("SELECT id FROM usuarios WHERE email = ?");
-$check->bind_param("s", $email);
-$check->execute();
-$check->store_result();
-
-if ($check->num_rows > 0) {
-    echo "<div class='alert alert-danger container mt-3'>Este e-mail já está cadastrado. <a href='../usuarios/cadastrar.php'>Voltar</a></div>";
+function recusar($mensagem) {
+    $_SESSION['aviso'] = $mensagem;
+    header("Location: cadastrar.php");
     exit;
 }
 
-$stmt = $conexao->prepare("INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)");
-$stmt->bind_param("sss", $nome, $email, $senha);
+$nome  = trim((string) ($_POST['nome']  ?? ''));
+$email = trim((string) ($_POST['email'] ?? ''));
+$senha = (string) ($_POST['senha'] ?? '');
 
-if ($stmt->execute()) {
-    header("Location: ../login/login.php");
-    exit;
-} else {
-    echo "Erro ao cadastrar usuário.";
+if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    recusar("Preencha o nome e um e-mail válido.");
 }
+
+if (strlen($senha) < 8) {
+    recusar("A senha precisa ter pelo menos 8 caracteres.");
+}
+
+$hash = password_hash($senha, PASSWORD_DEFAULT);
+
+try {
+    $stmt = $conexao->prepare("INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $nome, $email, $hash);
+    $stmt->execute();
+} catch (mysqli_sql_exception $erro) {
+    // 1062: o e-mail é único na tabela
+    recusar($erro->getCode() === 1062 ? "Este e-mail já está cadastrado." : "Não foi possível criar a conta. Confira os dados.");
+}
+
+$_SESSION['sucesso'] = "Conta criada! Entre com seu e-mail e senha.";
+header("Location: ../login/login.php");
+exit;
 ?>

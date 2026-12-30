@@ -1,5 +1,5 @@
 <?php
-session_start();
+include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
 
@@ -10,6 +10,7 @@ if (!isset($_SESSION['usuario'])) {
 
 $id      = $_SESSION['id_usuario'];
 $sucesso = false;
+$aviso   = '';
 
 //ALTERAÇÃO DE DADOS DO USUÁRIO
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,7 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    if ($senha !== '') {
+    if ($senha !== '' && strlen($senha) < 8) {
+        $aviso = "A nova senha precisa ter pelo menos 8 caracteres.";
+    } elseif ($senha !== '') {
         $stmt = $conexao->prepare("UPDATE usuarios SET nome = ?, email = ?, senha = ? WHERE id = ?");
         $hash = password_hash($senha, PASSWORD_DEFAULT);
         $stmt->bind_param("sssi", $nome, $email, $hash, $id);
@@ -27,9 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param("ssi", $nome, $email, $id);
     }
 
-    $stmt->execute();
-    $_SESSION['usuario'] = $nome;
-    $sucesso = true;
+    if ($aviso === '') {
+        try {
+            $stmt->execute();
+            $_SESSION['usuario'] = $nome;
+            $sucesso = true;
+        } catch (mysqli_sql_exception $erro) {
+            // 1062: o e-mail é único na tabela
+            $aviso = $erro->getCode() === 1062 ? "Este e-mail já está em uso." : "Não foi possível salvar. Confira os dados.";
+        }
+    }
 }
 
 $usuario = $conexao->prepare("SELECT * FROM usuarios WHERE id = ?");
@@ -54,20 +64,23 @@ while ($c = $minhas_result->fetch_assoc()) {
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Configurações - FocusStudy</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="../css/estilo.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-dark bg-dark px-3 px-md-4 flex-nowrap barra-topo">
     <span class="navbar-brand">FocusStudy</span>
-    <div>
-        <span class="text-white me-3">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="usuario text-white text-truncate">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
         <a href="../login/logout.php" class="btn btn-danger btn-sm">Sair</a>
     </div>
 </nav>
 
-<div class="container mt-5">
+<div class="container mt-3 mt-md-5 mb-5">
 
     <div class="card shadow-sm">
         <div class="card-body">
@@ -75,13 +88,15 @@ while ($c = $minhas_result->fetch_assoc()) {
 
             <?php if ($sucesso): ?>
                 <div class="alert alert-success">Dados atualizados!</div>
+            <?php elseif ($aviso !== ''): ?>
+                <div class="alert alert-danger" role="alert"><?= htmlspecialchars($aviso) ?></div>
             <?php endif ?>
 
             <form method="POST">
                 <?= csrf_campo() ?>
-                <input type="text"     name="nome"  class="form-control mb-3" value="<?= htmlspecialchars($usuario['nome']) ?>"  required>
-                <input type="email"    name="email" class="form-control mb-3" value="<?= htmlspecialchars($usuario['email']) ?>" required>
-                <input type="password" name="senha" class="form-control mb-3" placeholder="Nova senha (deixe em branco para manter)">
+                <input type="text"     name="nome"  class="form-control mb-3" maxlength="100" aria-label="Nome" value="<?= htmlspecialchars($usuario['nome']) ?>"  required>
+                <input type="email"    name="email" class="form-control mb-3" maxlength="100" aria-label="E-mail" value="<?= htmlspecialchars($usuario['email']) ?>" required>
+                <input type="password" name="senha" class="form-control mb-3" minlength="8" autocomplete="new-password" placeholder="Nova senha (em branco, mantém a atual)">
                 <div class="d-flex gap-2">
                     <button class="btn btn-primary">Salvar</button>
                     <a href="../dashboard/index.php" class="btn btn-secondary">Dashboard</a>

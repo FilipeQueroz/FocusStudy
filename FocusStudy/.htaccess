@@ -1,0 +1,6 @@
+# Bloqueia o acesso direto aos arquivos enviados e à configuração.
+# Os arquivos das matérias são entregues por materias/arquivo.php, que confere o dono.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(uploads|config)(/|$) - [F,L,NC]
+</IfModule>

@@ -40,7 +40,7 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/conquistas.png" alt="Achievements, 3 of 6 unlocked"><br><b>Achievements</b><br>Six achievements unlocked automatically as you study.</td>
-    <td width="50%" valign="top"><img src="../docs/previa/celular.png" alt="Dashboard, timer and tasks on phone screens"><br><b>On your phone too</b><br>The dashboard adapts to small screens.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/celular.png" alt="Dashboard and subject list on phone screens"><br><b>On your phone too</b><br>Every screen adapts, and the subject table becomes a list of cards.</td>
   </tr>
 </table>
 
@@ -107,9 +107,10 @@ To put the app online, follow the [hosting guide](../docs/hospedagem.md) (in Por
 ```text
 .
 ├── FocusStudy/          # PHP application
-│   ├── config/          # Database connection, CSRF protection and achievement rules
+│   ├── config/          # Database, session, security and achievement rules
+│   ├── css/             # Style adjustments, mainly for phones
 │   ├── dashboard/       # Dashboard, goal and study sessions
-│   ├── js/              # JavaScript for the timer and notes
+│   ├── js/              # JavaScript for the timer, notes and HTTPS
 │   ├── login/           # Login, authentication and logout
 │   ├── materias/        # Add, list and delete subjects
 │   ├── tarefas/         # Create and complete tasks
@@ -153,17 +154,20 @@ erDiagram
 | `anotacoes` | Part of the data model, not used by the app yet (notes are stored in `sessoes_estudo`) |
 | `conquistas` | Available achievements |
 | `usuario_conquistas` | Achievements earned by each user (many-to-many) |
+| `tentativas_login` | Recent failed logins, used to limit attempts |
 
 ## Security
 
 - Passwords are stored as hashes (`password_hash`), never as plain text.
 - Queries with user data use prepared statements, against SQL injection.
 - Text typed by users is escaped before being displayed, against HTML code execution.
-- Uploaded files are checked by content and saved under random names.
+- Uploaded files are checked by content and saved under random names. Only the subject's owner can open them, after logging in.
 - Actions that change account data require a secret session token, against CSRF (actions triggered by another site).
+- Login is blocked for 15 minutes after 5 wrong passwords, and the error message does not reveal which emails have an account.
+- Outside `localhost`, the site directs visitors to HTTPS.
 
 > [!WARNING]
-> The default configuration is for local use. Before publishing online, use a MySQL user with a password and enable HTTPS.
+> The default configuration is for local use. Before publishing online, use a MySQL user with a password, a server that supports `.htaccess`, and HTTPS.
 
 ## Troubleshooting
 

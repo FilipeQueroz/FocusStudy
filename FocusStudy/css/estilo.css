@@ -1,0 +1,94 @@
+/* Ajustes sobre o Bootstrap, principalmente para telas pequenas */
+
+/* Nomes compridos são cortados, sem empurrar o botão Sair para fora da tela */
+.barra-topo > div,
+.barra-topo .usuario {
+    min-width: 0;
+}
+
+.barra-topo .btn {
+    flex-shrink: 0;
+}
+
+.quebra-texto {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#timer-display {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    /* Botões com altura confortável para o toque */
+    .btn,
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn.d-none {
+        display: none !important;
+    }
+
+    .btn-sm {
+        min-width: 44px;
+    }
+
+    /* A tabela de matérias vira uma lista de cartões */
+    .tabela-cartoes,
+    .tabela-cartoes > tbody,
+    .tabela-cartoes > tbody > tr,
+    .tabela-cartoes > tbody > tr > td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-cartoes,
+    .tabela-cartoes > tbody > tr > td {
+        border: 0;
+        background: transparent;
+    }
+
+    .tabela-cartoes > thead {
+        display: none;
+    }
+
+    .tabela-cartoes > tbody > tr {
+        margin-bottom: 1rem;
+        padding: .5rem .25rem;
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: .5rem;
+    }
+
+    .tabela-cartoes > tbody > tr.linha-anotacoes {
+        margin-top: -.75rem;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .tabela-cartoes > tbody > tr > td[data-rotulo] {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .tabela-cartoes > tbody > tr > td[data-rotulo]::before {
+        content: attr(data-rotulo);
+        flex-shrink: 0;
+        color: #6c757d;
+    }
+
+    .tabela-cartoes > tbody > tr > td.titulo-cartao {
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+}

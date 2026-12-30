@@ -1,6 +1,6 @@
 <?php
 //SESSION E CONSULTAS INICIAIS
-session_start();
+include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
 include('../config/conquistas.php');
@@ -89,36 +89,39 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard - FocusStudy</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="../css/estilo.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-dark bg-dark px-3 px-md-4 flex-nowrap barra-topo">
     <span class="navbar-brand">FocusStudy</span>
-    <div>
-        <span class="text-white me-3">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="usuario text-white text-truncate">Olá, <?= htmlspecialchars($_SESSION['usuario']) ?></span>
         <a href="../login/logout.php" class="btn btn-danger btn-sm">Sair</a>
     </div>
 </nav>
 
-<div class="container mt-5">
+<div class="container mt-3 mt-md-5 mb-5">
 
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card shadow-sm"><div class="card-body">
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm h-100"><div class="card-body">
                 <h5>Total de Horas</h5>
                 <h2><?= $tempo_display ?></h2>
             </div></div>
         </div>
-        <div class="col-md-4">
-            <div class="card shadow-sm"><div class="card-body">
+        <div class="col-6 col-md-4">
+            <div class="card shadow-sm h-100"><div class="card-body">
                 <h5>Matérias Estudadas</h5>
                 <h2><?= $total_materias['total'] ?></h2>
             </div></div>
         </div>
-        <div class="col-md-4">
-            <div class="card shadow-sm"><div class="card-body">
+        <div class="col-6 col-md-4">
+            <div class="card shadow-sm h-100"><div class="card-body">
                 <h5>Meta de Horas</h5>
                 <h2><?= $meta ?>h</h2>
             </div></div>
@@ -214,8 +217,8 @@ $tempo_display = $mins_display > 0 ? "{$horas_display}h {$mins_display}min" : "{
                     
                     $prazo_display = $tarefa['prazo'] ? date('d/m/Y', strtotime($tarefa['prazo'])) : 'Sem prazo';
                 ?>
-                <div class="list-group-item d-flex justify-content-between align-items-center">
-                    <div>
+                <div class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                    <div class="quebra-texto">
                         <h6 class="mb-1"><?= htmlspecialchars($tarefa['titulo']) ?></h6>
                         <small class="text-muted"><?= htmlspecialchars($tarefa['materia_nome']) ?> • <?= $prazo_display ?></small>
                     </div>

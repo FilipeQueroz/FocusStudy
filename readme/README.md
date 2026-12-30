@@ -75,9 +75,10 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 ```text
 .
 ├── FocusStudy/          # Aplicação PHP
-│   ├── config/          # Conexão com o banco, proteção CSRF e regras das conquistas
+│   ├── config/          # Banco, sessão, segurança e regras das conquistas
+│   ├── css/             # Ajustes de estilo, principalmente para celular
 │   ├── dashboard/       # Painel, meta e sessões de estudo
-│   ├── js/              # JavaScript do cronômetro e das anotações
+│   ├── js/              # JavaScript do cronômetro, das anotações e do HTTPS
 │   ├── login/           # Login, autenticação e logout
 │   ├── materias/        # Cadastro, listagem e exclusão de matérias
 │   ├── tarefas/         # Criação e conclusão de tarefas
@@ -110,6 +111,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 | `anotacoes` | Prevista no modelo, ainda não usada pela aplicação |
 | `conquistas` | Conquistas disponíveis |
 | `usuario_conquistas` | Conquistas obtidas por cada usuário (N:N) |
+| `tentativas_login` | Logins recentes com senha errada, para limitar as tentativas |
 
 ## Autores
 

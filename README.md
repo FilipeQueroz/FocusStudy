@@ -37,7 +37,7 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/previa/conquistas.png" alt="Conquistas, com 3 de 6 desbloqueadas"><br><b>Conquistas</b><br>Seis conquistas desbloqueadas automaticamente conforme você estuda.</td>
-    <td width="50%" valign="top"><img src="docs/previa/celular.png" alt="Painel, cronômetro e tarefas em telas de celular"><br><b>Também no celular</b><br>O painel se adapta a telas pequenas.</td>
+    <td width="50%" valign="top"><img src="docs/previa/celular.png" alt="Painel e lista de matérias em telas de celular"><br><b>Também no celular</b><br>Todas as telas se adaptam, e a tabela de matérias vira uma lista de cartões.</td>
   </tr>
 </table>
 
@@ -119,11 +119,13 @@ O script está em [`modelos/bd.sql`](modelos/bd.sql), e os modelos conceitual e 
 - As senhas são guardadas com hash (`password_hash`), nunca em texto puro.
 - As consultas com dados do usuário usam comandos preparados, contra injeção de SQL.
 - Os textos digitados são tratados antes de aparecer na página, contra a execução de código HTML.
-- O tipo dos arquivos enviados é verificado pelo conteúdo, e eles são salvos com nomes aleatórios.
+- O tipo dos arquivos enviados é verificado pelo conteúdo, e eles são salvos com nomes aleatórios. Só o dono da matéria, com login, consegue abri-los.
 - As ações que alteram dados da conta exigem um código secreto da sessão, contra CSRF (ações disparadas por outro site).
+- O login é bloqueado por 15 minutos após 5 senhas erradas, e a mensagem de erro não revela quais e-mails têm conta.
+- Fora do `localhost`, o site direciona o acesso para HTTPS.
 
 > [!WARNING]
-> A configuração padrão é para uso local. Antes de publicar na internet, use um usuário com senha no MySQL e ative o HTTPS.
+> A configuração padrão é para uso local. Antes de publicar na internet, use um usuário com senha no MySQL, um servidor que aceite `.htaccess` e HTTPS.
 
 ## Problemas comuns
 
