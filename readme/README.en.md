@@ -36,7 +36,7 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/tarefas.png" alt="Task list with high, medium and low priorities"><br><b>Tasks</b><br>Priority and optional due date for each subject, completed in one click.</td>
-    <td width="50%" valign="top"><img src="../docs/previa/materias.png" alt="Subject list with session notes expanded"><br><b>Subjects and notes</b><br>Hours, one optional file (JPEG, PNG or PDF) and the note history of each subject.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/materias.png" alt="Subject list with session notes expanded"><br><b>Subjects and notes</b><br>Hours, one optional file (PDF, JPG or PNG, up to 10 MB) and the note history of each subject.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/conquistas.png" alt="Achievements, 3 of 6 unlocked"><br><b>Achievements</b><br>Six achievements unlocked automatically as you study.</td>
@@ -192,7 +192,7 @@ Bootstrap is loaded from the internet. Check your connection and reload the page
 <details>
 <summary><b>The subject's file was not saved</b></summary>
 
-Only JPEG, PNG and PDF are accepted. If the subject was created without its file, the file may exceed PHP's limit: increase `upload_max_filesize` and `post_max_size` in `php.ini` and restart Apache. The server also needs write permission on `FocusStudy/uploads/`.
+Only PDF, JPG, JPEG and PNG files up to 10 MB are accepted. If the page shows a lower limit, it comes from PHP: increase `upload_max_filesize` and `post_max_size` in `php.ini` and restart Apache. The server also needs write permission on `FocusStudy/uploads/`.
 </details>
 
 ## Authors

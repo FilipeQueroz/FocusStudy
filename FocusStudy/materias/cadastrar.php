@@ -1,6 +1,7 @@
 <?php
 include('../config/sessao.php');
 include('../config/csrf.php');
+include('../config/upload.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -27,6 +28,10 @@ if (!isset($_SESSION['usuario'])) {
 
             <h2>Adicionar Matéria</h2>
 
+            <?php if (!empty($_SESSION['aviso'])): ?>
+                <div class="alert alert-danger" role="alert"><?= htmlspecialchars($_SESSION['aviso']) ?></div>
+            <?php endif; unset($_SESSION['aviso']) ?>
+
             <form action="salvar_materia.php" method="POST" enctype="multipart/form-data">
                 <?= csrf_campo() ?>
 
@@ -41,8 +46,17 @@ if (!isset($_SESSION['usuario'])) {
                 </div>
 
                 <div class="mb-3">
-                    <label>Arquivo</label>
-                    <input type="file" name="conteudo" class="form-control">
+                    <label for="conteudo">Arquivo (opcional)</label>
+                    <input type="file" name="conteudo" id="conteudo" class="form-control"
+                           accept=".<?= implode(',.', UPLOAD_EXTENSOES) ?>"
+                           data-limite="<?= upload_limite() ?>"
+                           data-erro-tipo="<?= htmlspecialchars(UPLOAD_ERRO_TIPO) ?>"
+                           data-erro-tamanho="<?= htmlspecialchars(upload_erro_tamanho()) ?>"
+                           aria-describedby="conteudo-erro conteudo-ajuda">
+                    <div id="conteudo-erro" class="invalid-feedback" role="alert"></div>
+                    <div id="conteudo-ajuda" class="form-text">
+                        Tipos aceitos: PDF, JPG, JPEG e PNG. Tamanho máximo: <?= upload_limite_texto() ?>.
+                    </div>
                 </div>
 
                 <button class="btn btn-success">Salvar</button>
@@ -52,6 +66,8 @@ if (!isset($_SESSION['usuario'])) {
         </div>
     </div>
 </div>
+
+<script src="../js/upload.js"></script>
 
 </body>
 </html>

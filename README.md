@@ -42,7 +42,7 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
 </table>
 
 - **Conta:** cadastro, login por sessão e edição de nome, e-mail e senha.
-- **Matérias:** podem começar com as horas que você já estudou e ter um arquivo JPEG, PNG ou PDF. A exclusão pede confirmação.
+- **Matérias:** podem começar com as horas que você já estudou e ter um arquivo PDF, JPG ou PNG de até 10 MB. A exclusão pede confirmação.
 - **Horas:** o total soma as horas informadas no cadastro das matérias e as sessões cronometradas.
 - **Tarefas:** ficam ordenadas pelo prazo e saem da lista quando concluídas.
 
@@ -150,7 +150,7 @@ O Bootstrap é carregado da internet. Verifique a conexão e recarregue a págin
 <details>
 <summary><b>O arquivo da matéria não foi salvo</b></summary>
 
-São aceitos apenas JPEG, PNG e PDF. Se a matéria foi criada sem o arquivo, ele pode ser maior que o limite do PHP: aumente `upload_max_filesize` e `post_max_size` no `php.ini` e reinicie o Apache. O servidor também precisa de permissão de escrita em `FocusStudy/uploads/`.
+São aceitos apenas PDF, JPG, JPEG e PNG de até 10 MB. Se a tela mostrar um limite menor, ele vem do PHP: aumente `upload_max_filesize` e `post_max_size` no `php.ini` e reinicie o Apache. O servidor também precisa de permissão de escrita em `FocusStudy/uploads/`.
 </details>
 
 ## Documentação

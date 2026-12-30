@@ -11,7 +11,7 @@ Projeto acadêmico desenvolvido em PHP e MySQL.
 ## Funcionalidades
 
 - **Contas de usuário:** cadastro, login por sessão, senhas com hash e edição de nome, e-mail e senha.
-- **Matérias:** cadastro com horas já estudadas e um arquivo opcional (JPEG, PNG ou PDF), listagem e exclusão com confirmação.
+- **Matérias:** cadastro com horas já estudadas e um arquivo opcional (PDF, JPG ou PNG, de até 10 MB), listagem e exclusão com confirmação.
 - **Sessões de estudo:** cronômetro com pausa no dashboard e anotação opcional ao salvar.
 - **Tarefas:** vinculadas a uma matéria, com prioridade (baixa, média ou alta) e prazo.
 - **Meta de horas:** barra de progresso baseada no total de horas registradas.
