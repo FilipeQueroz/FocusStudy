@@ -25,7 +25,7 @@ $resultado = $stmt->get_result();
     <title>Matérias - FocusStudy</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="../css/estilo.css" rel="stylesheet">
+    <link href="<?= recurso('css/estilo.css') ?>" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -135,7 +135,7 @@ $resultado = $stmt->get_result();
 
 </div>
 
-<script src="../js/materias.js"></script>
+<script src="<?= recurso('js/materias.js') ?>"></script>
 
 </body>
 </html>

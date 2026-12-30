@@ -109,7 +109,7 @@ $semana_atual  = semana_inicio();
     <title>Dashboard - FocusStudy</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="../css/estilo.css" rel="stylesheet">
+    <link href="<?= recurso('css/estilo.css') ?>" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -268,7 +268,7 @@ $semana_atual  = semana_inicio();
                     <?php while ($tarefa = $feitas->fetch_assoc()): ?>
                     <div class="list-group-item d-flex justify-content-between align-items-center gap-3">
                         <div class="quebra-texto text-muted">
-                            <h6 class="mb-1 text-decoration-line-through"><?= htmlspecialchars($tarefa['titulo']) ?></h6>
+                            <h6 class="mb-1"><?= htmlspecialchars($tarefa['titulo']) ?></h6>
                             <small><?= htmlspecialchars($tarefa['materia_nome']) ?></small>
                         </div>
                         <div class="d-flex gap-2 flex-shrink-0">
@@ -347,7 +347,7 @@ $semana_atual  = semana_inicio();
 
 </div>
 
-<script src="../js/dashboard.js"></script>
+<script src="<?= recurso('js/dashboard.js') ?>"></script>
 
 </body>
 </html>

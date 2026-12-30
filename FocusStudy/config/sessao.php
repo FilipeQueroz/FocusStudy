@@ -23,4 +23,10 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-in
 if (!preg_match('/^(localhost|127\.|\[::1\])/', $_SERVER['HTTP_HOST'] ?? '')) {
     header("Strict-Transport-Security: max-age=2592000");
 }
+
+// Endereço de um arquivo de css/ ou js/ com a versão dele, para o navegador
+// não continuar usando uma cópia antiga depois de uma atualização
+function recurso($caminho) {
+    return "../$caminho?v=" . filemtime(__DIR__ . "/../$caminho");
+}
 ?>
