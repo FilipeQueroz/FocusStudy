@@ -1,0 +1,42 @@
+name: Publicar site
+
+# Envia o conteúdo de FocusStudy/ para a hospedagem por FTP.
+# Roda quando o main do repositório principal muda, ou manualmente na aba Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "FocusStudy/**"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-site
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # O repositório de testes não publica no site
+    if: github.repository == 'FilipeQueroz/FocusStudy' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verificar o PHP
+        run: find FocusStudy -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Instalar o cliente FTP
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Enviar os arquivos
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          LFTP_PASSWORD: ${{ secrets.FTP_SENHA }}
+        run: bash .github/scripts/publicar.sh
