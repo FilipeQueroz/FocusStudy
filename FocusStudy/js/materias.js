@@ -1,4 +1,4 @@
-// Mostra ou esconde as anotações de cada matéria
+// Mostra ou esconde as sessões de cada matéria
 function toggleAnotacoes(id) {
     document.getElementById('anotacoes-' + id).classList.toggle('d-none');
 }

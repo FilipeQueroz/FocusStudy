@@ -2,6 +2,7 @@
 include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
+include('../config/validacao.php');
 include('../config/conquistas.php');
 
 if (!isset($_SESSION['usuario'])) {
@@ -13,11 +14,11 @@ csrf_verificar();
 
 $usuario_id  = $_SESSION['id_usuario'];
 $materia_id  = $_POST['materia_id']  ?? null;
-$duracao_min = $_POST['duracao_min'] ?? 0;
-$anotacao    = $_POST['anotacao']    ?? '';
+$duracao_min = (string) ($_POST['duracao_min'] ?? '');
+$anotacao    = trim((string) ($_POST['anotacao'] ?? ''));
 $data        = date('Y-m-d');
 
-if (!$materia_id || $duracao_min < 1) {
+if (!$materia_id || sessao_erro($duracao_min, $data, $anotacao)) {
     header("Location: index.php");
     exit;
 }

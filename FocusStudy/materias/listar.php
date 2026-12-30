@@ -9,6 +9,7 @@ if (!isset($_SESSION['usuario'])) {
 }
 
 $id_usuario = $_SESSION['id_usuario'];
+$aberta     = (int) ($_GET['sessoes'] ?? 0); // matéria com a lista de sessões já aberta
 
 $stmt = $conexao->prepare("SELECT * FROM materias WHERE usuario_id = ? ORDER BY nome");
 $stmt->bind_param("i", $id_usuario);
@@ -52,14 +53,14 @@ $resultado = $stmt->get_result();
             <th>Nome</th>
             <th>Suas Horas</th>
             <th>Arquivo</th>
-            <th>Anotações de Sessão</th>
+            <th>Sessões</th>
             <th>Ações</th>
         </tr>
         </thead>
         <tbody>
         <?php while ($materia = $resultado->fetch_assoc()):
 
-        //CONSULTA PARA HORAS DE SESSÕES E ANOTAÇÕES POR MATÉRIA
+        //CONSULTA PARA HORAS DE SESSÕES E LISTA DE SESSÕES POR MATÉRIA
             $h = $conexao->prepare("
                 SELECT COALESCE(SUM(duracao_min), 0) AS total
                 FROM sessoes_estudo
@@ -71,10 +72,10 @@ $resultado = $stmt->get_result();
             $tempo_total = tempo_texto($materia['horas'] * 60 + $min_sessoes);
 
             $s = $conexao->prepare("
-                SELECT data, duracao_min, anotacao
+                SELECT id, data, duracao_min, anotacao
                 FROM sessoes_estudo
-                WHERE materia_id = ? AND usuario_id = ? AND anotacao != ''
-                ORDER BY data DESC
+                WHERE materia_id = ? AND usuario_id = ?
+                ORDER BY data DESC, id DESC
             ");
             $s->bind_param("ii", $materia['id'], $id_usuario);
             $s->execute();
@@ -91,13 +92,13 @@ $resultado = $stmt->get_result();
                     Sem arquivo
                 <?php endif ?>
             </td>
-            <td data-rotulo="Anotações">
+            <td data-rotulo="Sessões">
                 <?php if ($sessoes->num_rows > 0): ?>
                     <button class="btn btn-outline-info btn-sm" data-anotacoes="<?= $materia['id'] ?>">
                         Ver (<?= $sessoes->num_rows ?>)
                     </button>
                 <?php else: ?>
-                    <span class="text-muted">Sem anotações</span>
+                    <span class="text-muted">Sem sessões</span>
                 <?php endif ?>
             </td>
             <td data-rotulo="Ações">
@@ -109,26 +110,21 @@ $resultado = $stmt->get_result();
         </tr>
 
         <?php if ($sessoes->num_rows > 0): ?>
-        <tr id="anotacoes-<?= $materia['id'] ?>" class="linha-anotacoes d-none">
+        <tr id="anotacoes-<?= $materia['id'] ?>" class="linha-anotacoes <?= $materia['id'] == $aberta ? '' : 'd-none' ?>">
             <td colspan="5" class="p-0">
-                <table class="table table-sm mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Data</th>
-                            <th>Duração</th>
-                            <th>Anotação</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php while ($sessao = $sessoes->fetch_assoc()): ?>
-                        <tr>
-                            <td><?= date('d/m/Y', strtotime($sessao['data'])) ?></td>
-                            <td><?= $sessao['duracao_min'] ?> min</td>
-                            <td class="quebra-texto"><?= htmlspecialchars($sessao['anotacao']) ?></td>
-                        </tr>
-                        <?php endwhile ?>
-                    </tbody>
-                </table>
+                <ul class="list-group list-group-flush">
+                    <?php while ($sessao = $sessoes->fetch_assoc()): ?>
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                        <div class="quebra-texto">
+                            <small class="text-muted"><?= date('d/m/Y', strtotime($sessao['data'])) ?> • <?= tempo_texto($sessao['duracao_min']) ?></small>
+                            <?php if ($sessao['anotacao'] != ''): ?>
+                                <div><?= nl2br(htmlspecialchars($sessao['anotacao'])) ?></div>
+                            <?php endif ?>
+                        </div>
+                        <a href="../sessoes/editar.php?id=<?= $sessao['id'] ?>" class="btn btn-sm btn-outline-primary flex-shrink-0">Editar</a>
+                    </li>
+                    <?php endwhile ?>
+                </ul>
             </td>
         </tr>
         <?php endif ?>

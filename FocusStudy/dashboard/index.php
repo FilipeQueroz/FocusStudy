@@ -271,12 +271,15 @@ $semana_atual  = semana_inicio();
                             <h6 class="mb-1 text-decoration-line-through"><?= htmlspecialchars($tarefa['titulo']) ?></h6>
                             <small><?= htmlspecialchars($tarefa['materia_nome']) ?></small>
                         </div>
-                        <form action="../tarefas/marcar.php" method="POST">
-                            <?= csrf_campo() ?>
-                            <input type="hidden" name="id" value="<?= $tarefa['id'] ?>">
-                            <input type="hidden" name="status" value="pendente">
-                            <button type="submit" class="btn btn-sm btn-outline-secondary">Reabrir</button>
-                        </form>
+                        <div class="d-flex gap-2 flex-shrink-0">
+                            <form action="../tarefas/marcar.php" method="POST">
+                                <?= csrf_campo() ?>
+                                <input type="hidden" name="id" value="<?= $tarefa['id'] ?>">
+                                <input type="hidden" name="status" value="pendente">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Reabrir</button>
+                            </form>
+                            <a href="../tarefas/excluir.php?id=<?= $tarefa['id'] ?>" class="btn btn-sm btn-outline-danger">Excluir</a>
+                        </div>
                     </div>
                     <?php endwhile ?>
                 </div>

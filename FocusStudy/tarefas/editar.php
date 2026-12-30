@@ -123,6 +123,7 @@ $materias = $materias->get_result();
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary">Salvar</button>
                     <a href="../dashboard/index.php#tarefas" class="btn btn-secondary">Cancelar</a>
+                    <a href="excluir.php?id=<?= $id ?>" class="btn btn-outline-danger ms-auto">Excluir</a>
                 </div>
 
             </form>

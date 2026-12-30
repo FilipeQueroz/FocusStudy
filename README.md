@@ -33,7 +33,7 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/previa/tarefas.png" alt="Lista de tarefas com prioridades alta, média e baixa"><br><b>Tarefas</b><br>Prioridade e prazo por matéria. Conclua com um clique, edite ou reabra quando precisar.</td>
-    <td width="50%" valign="top"><img src="docs/previa/materias.png" alt="Lista de matérias com as anotações das sessões abertas"><br><b>Matérias e anotações</b><br>Horas, arquivo de apoio (PDF ou imagem) e o histórico de anotações de cada matéria.</td>
+    <td width="50%" valign="top"><img src="docs/previa/materias.png" alt="Lista de matérias com as anotações das sessões abertas"><br><b>Matérias e anotações</b><br>Horas, arquivo de apoio (PDF ou imagem) e o histórico de sessões, com anotações, de cada matéria.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/previa/conquistas.png" alt="Conquistas, com 3 de 6 desbloqueadas"><br><b>Conquistas</b><br>Seis conquistas desbloqueadas automaticamente conforme você estuda.</td>
@@ -41,7 +41,7 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/previa/graficos.png" alt="Gráficos de horas por semana e por matéria"><br><b>Gráficos de horas</b><br>As últimas 8 semanas comparadas com a meta e o total de cada matéria.</td>
-    <td width="50%" valign="top"><img src="docs/previa/editar.png" alt="Formulário de edição de uma matéria"><br><b>Edição</b><br>Corrija nome, horas e arquivo de uma matéria, ou qualquer dado de uma tarefa.</td>
+    <td width="50%" valign="top"><img src="docs/previa/editar.png" alt="Formulário de edição de uma matéria"><br><b>Edição</b><br>Corrija nome, horas e arquivo de uma matéria, ou qualquer dado de uma tarefa ou sessão.</td>
   </tr>
 </table>
 
@@ -49,7 +49,8 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
 - **Matérias:** podem começar com as horas que você já estudou e ter um arquivo PDF, JPG ou PNG de até 10 MB. Podem ser editadas, e a exclusão pede confirmação.
 - **Horas:** o total soma as horas informadas no cadastro das matérias e as sessões cronometradas.
 - **Meta semanal:** conta as sessões cronometradas de segunda a domingo e recomeça a cada semana.
-- **Tarefas:** ficam ordenadas pelo prazo e, quando concluídas, vão para uma lista separada, de onde podem ser reabertas.
+- **Tarefas:** ficam ordenadas pelo prazo e, quando concluídas, vão para uma lista separada, de onde podem ser reabertas ou excluídas.
+- **Sessões:** cada uma pode ser corrigida ou excluída depois, e as horas são recalculadas.
 
 ## Como funciona
 

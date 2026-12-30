@@ -36,7 +36,7 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/tarefas.png" alt="Task list with high, medium and low priorities"><br><b>Tasks</b><br>Priority and optional due date for each subject. Complete in one click, edit or reopen when needed.</td>
-    <td width="50%" valign="top"><img src="../docs/previa/materias.png" alt="Subject list with session notes expanded"><br><b>Subjects and notes</b><br>Hours, one optional file (PDF, JPG or PNG, up to 10 MB) and the note history of each subject.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/materias.png" alt="Subject list with session notes expanded"><br><b>Subjects and notes</b><br>Hours, one optional file (PDF, JPG or PNG, up to 10 MB) and the session history, with notes, of each subject.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/conquistas.png" alt="Achievements, 3 of 6 unlocked"><br><b>Achievements</b><br>Six achievements unlocked automatically as you study.</td>
@@ -44,7 +44,7 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/graficos.png" alt="Charts of hours by week and by subject"><br><b>Hours charts</b><br>The last 8 weeks compared with your goal, and the total for each subject.</td>
-    <td width="50%" valign="top"><img src="../docs/previa/editar.png" alt="Form for editing a subject"><br><b>Editing</b><br>Fix a subject's name, hours and file, or any detail of a task.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/editar.png" alt="Form for editing a subject"><br><b>Editing</b><br>Fix a subject's name, hours and file, or any detail of a task or session.</td>
   </tr>
 </table>
 
@@ -52,7 +52,8 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
 - **Subjects:** can start with the hours you have already studied. They can be edited, and deleting one asks for confirmation.
 - **Hours:** the total adds the hours entered when creating subjects to the timed sessions.
 - **Weekly goal:** counts timed sessions from Monday to Sunday and starts over every week.
-- **Tasks:** sorted by due date. Completed tasks move to a separate list, where they can be reopened.
+- **Tasks:** sorted by due date. Completed tasks move to a separate list, where they can be reopened or deleted.
+- **Sessions:** each one can be corrected or deleted later, and the hours are recalculated.
 
 ## How it works
 
@@ -117,8 +118,9 @@ To put the app online, follow the [hosting guide](../docs/hospedagem.md) (in Por
 │   ├── dashboard/       # Dashboard, goal and study sessions
 │   ├── js/              # JavaScript for the timer, notes and HTTPS
 │   ├── login/           # Login, authentication and logout
-│   ├── materias/        # Add, list and delete subjects
-│   ├── tarefas/         # Create and complete tasks
+│   ├── materias/        # Add, list, edit and delete subjects
+│   ├── sessoes/         # Edit and delete study sessions
+│   ├── tarefas/         # Create, edit, complete and delete tasks
 │   ├── uploads/         # Files uploaded by users
 │   ├── usuarios/        # Sign-up, settings and achievements
 │   └── index.php        # Entry point (redirects to login)

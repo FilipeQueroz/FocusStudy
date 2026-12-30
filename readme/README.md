@@ -12,8 +12,8 @@ Projeto acadêmico desenvolvido em PHP e MySQL.
 
 - **Contas de usuário:** cadastro, login por sessão, senhas com hash e edição de nome, e-mail e senha.
 - **Matérias:** cadastro com horas já estudadas e um arquivo opcional (PDF, JPG ou PNG, de até 10 MB), listagem, edição e exclusão com confirmação.
-- **Sessões de estudo:** cronômetro com pausa no dashboard e anotação opcional ao salvar.
-- **Tarefas:** vinculadas a uma matéria, com prioridade (baixa, média ou alta) e prazo. Podem ser editadas, concluídas e reabertas.
+- **Sessões de estudo:** cronômetro com pausa no dashboard e anotação opcional ao salvar. Podem ser editadas ou excluídas depois.
+- **Tarefas:** vinculadas a uma matéria, com prioridade (baixa, média ou alta) e prazo. Podem ser editadas, concluídas, reabertas e excluídas.
 - **Meta semanal:** barra de progresso com as sessões cronometradas de segunda a domingo.
 - **Gráficos:** horas das últimas 8 semanas e total por matéria.
 - **Conquistas:** desbloqueadas automaticamente conforme o uso.
@@ -37,7 +37,7 @@ Imagens com dados de exemplo.
 
 **Matérias:** horas, arquivo e anotações das sessões.
 
-![Lista de matérias com horas, anotações e os botões de editar e excluir](../docs/telas/materias.png)
+![Lista de matérias com as sessões de uma delas abertas e os botões de editar](../docs/telas/materias.png)
 
 **Configurações e conquistas**
 
@@ -81,8 +81,9 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 │   ├── dashboard/       # Painel, meta e sessões de estudo
 │   ├── js/              # JavaScript do cronômetro, das anotações e do HTTPS
 │   ├── login/           # Login, autenticação e logout
-│   ├── materias/        # Cadastro, listagem e exclusão de matérias
-│   ├── tarefas/         # Criação e conclusão de tarefas
+│   ├── materias/        # Cadastro, listagem, edição e exclusão de matérias
+│   ├── sessoes/         # Edição e exclusão de sessões de estudo
+│   ├── tarefas/         # Criação, edição, conclusão e exclusão de tarefas
 │   ├── uploads/         # Arquivos enviados pelos usuários
 │   ├── usuarios/        # Cadastro, configurações e conquistas
 │   └── index.php        # Entrada (redireciona para o login)
