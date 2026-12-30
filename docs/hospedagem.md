@@ -46,6 +46,6 @@ No GitHub, abra **Settings → Secrets and variables → Actions** e cadastre em
 | `FTP_USUARIO` | Usuário de FTP |
 | `FTP_SENHA` | Senha de FTP |
 
-O envio não altera o `conexao.local.php` nem a pasta `uploads/`, e não apaga arquivos do servidor. Se um arquivo for removido do projeto, apague-o também na hospedagem. Mudanças no banco de dados precisam ser feitas pelo phpMyAdmin.
+O envio não altera o `conexao.local.php` nem a pasta `uploads/`, e só apaga do servidor os arquivos listados em `.github/scripts/publicar.sh`. Se um arquivo for removido do projeto, inclua-o nessa lista. Mudanças no banco de dados precisam ser feitas pelo phpMyAdmin.
 
 Para publicar sem alterar o código, abra **Actions → Publicar site → Run workflow**.

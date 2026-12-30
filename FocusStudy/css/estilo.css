@@ -1,42 +1,64 @@
-/* Ajustes sobre o Bootstrap, principalmente para telas pequenas */
+/* Ajustes sobre o Bootstrap */
 
-/* Nomes compridos são cortados, sem empurrar o botão Sair para fora da tela */
+/* Permite que textos compridos quebrem ou sejam cortados em vez de alargar a página */
+.quebra-texto,
 .barra-topo > div,
-.barra-topo .usuario {
+.barra-topo .usuario,
+.form-control.w-auto {
     min-width: 0;
+}
+
+.quebra-texto {
+    overflow-wrap: anywhere;
 }
 
 .barra-topo .btn {
     flex-shrink: 0;
 }
 
-.quebra-texto {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-#timer-display {
+/* Algarismos da mesma largura, para o cronômetro não tremer */
+#tempo {
     font-variant-numeric: tabular-nums;
 }
 
-details > summary {
-    cursor: pointer;
+.icone-conquista {
+    flex-shrink: 0;
+    width: 48px;
+    font-size: 20px;
+    line-height: 48px;
+    text-align: center;
+}
+
+summary {
     padding: .5rem 0;
 }
 
-/* Gráfico de horas por semana */
+/* Gráficos ---------------------------------------------------------- */
+
+.grafico-semanas ol,
+.grafico-materias {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grafico-semanas .barra,
+.grafico-materias .barra {
+    background: #0d6efd;
+}
+
+/* Horas por semana: colunas lado a lado, apoiadas na mesma linha */
 .grafico-semanas {
-    --plot: 160px;
-    --rotulo: 1.75rem;
+    --plot: 160px;     /* altura da maior coluna */
+    --rotulo: 1.75rem; /* espaço das datas */
     position: relative;
+    font-size: .75rem;
+    white-space: nowrap;
 }
 
 .grafico-semanas ol {
     display: flex;
     gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
 }
 
 .grafico-semanas li {
@@ -59,19 +81,15 @@ details > summary {
 .grafico-semanas .barra {
     width: min(24px, 70%);
     height: calc(var(--plot) * var(--altura));
-    background: #0d6efd;
     border-radius: 4px 4px 0 0;
 }
 
 .grafico-semanas .valor {
-    position: relative;
-    z-index: 2;
+    z-index: 2; /* na frente da linha da meta */
     margin-bottom: 2px;
     padding: 0 2px;
     background: #fff;
-    font-size: .75rem;
     font-weight: 600;
-    white-space: nowrap;
 }
 
 .grafico-semanas .rotulo {
@@ -79,8 +97,6 @@ details > summary {
     height: var(--rotulo);
     padding-top: .25rem;
     color: #6c757d;
-    font-size: .75rem;
-    white-space: nowrap;
 }
 
 .grafico-semanas .linha-meta {
@@ -93,14 +109,10 @@ details > summary {
     pointer-events: none;
 }
 
+/* Dica com o valor exato, ao passar o mouse ou tocar na coluna */
 .grafico-semanas li:hover,
 .grafico-semanas li:focus {
     background: #f1f3f5;
-    outline: none;
-}
-
-.grafico-semanas li:focus-visible {
-    outline: 2px solid #0d6efd;
 }
 
 .grafico-semanas li:hover::after,
@@ -109,35 +121,20 @@ details > summary {
     position: absolute;
     z-index: 3;
     bottom: calc(var(--rotulo) + .5rem);
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     padding: .25rem .5rem;
     color: #fff;
     background: #212529;
     border-radius: 4px;
-    font-size: .8rem;
-    white-space: nowrap;
 }
 
-/* Nas pontas, a dica abre para dentro do gráfico */
-.grafico-semanas li:nth-child(-n+3)::after {
-    left: 0 !important;
-    transform: none !important;
-}
-
-.grafico-semanas li:nth-last-child(-n+3)::after {
+/* Na metade direita, a dica abre para a esquerda, para não sair da tela */
+.grafico-semanas li:nth-child(n+5)::after {
     left: auto !important;
     right: 0;
-    transform: none !important;
 }
 
-/* Gráfico de horas por matéria */
-.grafico-materias {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
+/* Horas por matéria: nome e valor em cima, barra embaixo */
 .grafico-materias li {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -146,41 +143,32 @@ details > summary {
     font-size: .9rem;
 }
 
-.grafico-materias .valor {
-    font-weight: 600;
-}
-
 .grafico-materias .barra {
     grid-column: 1 / -1;
     height: 12px;
-    background: #0d6efd;
     border-radius: 0 4px 4px 0;
 }
 
+/* Celular ----------------------------------------------------------- */
+
 @media (max-width: 767.98px) {
-    /* Botões com altura confortável para o toque */
+    /* Altura confortável para o toque */
     .btn,
     .form-control,
     .form-select {
         min-height: 44px;
     }
 
-    .btn {
+    .btn:not(.d-none) {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-    }
-
-    .btn.d-none {
-        display: none !important;
-    }
-
-    .btn-sm {
         min-width: 44px;
     }
 
     /* Não cabe na coluna estreita; o valor já aparece no topo do painel */
-    .grafico-semanas .valor-atual {
+    .grafico-semanas .valor-atual,
+    .tabela-cartoes > thead {
         display: none;
     }
 
@@ -190,17 +178,8 @@ details > summary {
     .tabela-cartoes > tbody > tr,
     .tabela-cartoes > tbody > tr > td {
         display: block;
-        width: 100%;
-    }
-
-    .tabela-cartoes,
-    .tabela-cartoes > tbody > tr > td {
         border: 0;
         background: transparent;
-    }
-
-    .tabela-cartoes > thead {
-        display: none;
     }
 
     .tabela-cartoes > tbody > tr {
@@ -211,12 +190,13 @@ details > summary {
         border-radius: .5rem;
     }
 
-    .tabela-cartoes > tbody > tr.linha-anotacoes {
+    .tabela-cartoes > tbody > tr.linha-sessoes {
         margin-top: -.75rem;
         padding: 0;
         overflow: hidden;
     }
 
+    /* Cada dado mostra o próprio título à esquerda */
     .tabela-cartoes > tbody > tr > td[data-rotulo] {
         display: flex;
         justify-content: space-between;
@@ -224,13 +204,12 @@ details > summary {
         gap: 1rem;
     }
 
-    .tabela-cartoes > tbody > tr > td[data-rotulo]::before {
+    .tabela-cartoes td[data-rotulo]::before {
         content: attr(data-rotulo);
-        flex-shrink: 0;
         color: #6c757d;
     }
 
-    .tabela-cartoes > tbody > tr > td.titulo-cartao {
+    .tabela-cartoes .titulo-cartao {
         font-size: 1.15rem;
         font-weight: 600;
     }

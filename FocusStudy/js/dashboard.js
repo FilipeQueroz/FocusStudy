@@ -1,56 +1,40 @@
-// Cronômetro da sessão de estudo
-const el = id => document.getElementById(id);
-let interval, seconds = 0, running = false;
+// Cronômetro da sessão de estudo. O formulário tem três etapas: parado, contando e salvando.
+const formulario = document.getElementById('cronometro');
+const botao = nome => document.getElementById('btn-' + nome);
+let segundos = 0;
+let relogio  = null; // null enquanto o tempo está parado
 
-function setVisible(ids, visible) {
-    ids.forEach(id => el(id).classList.toggle('d-none', !visible));
+// Mostra só os elementos da etapa atual e trava a matéria enquanto o tempo corre
+function mudarEtapa(etapa) {
+    formulario.querySelectorAll('[data-etapa]').forEach(elemento => {
+        elemento.classList.toggle('d-none', elemento.dataset.etapa !== etapa);
+    });
+    formulario.materia_id.disabled = etapa !== 'parado';
 }
 
-function tick() { seconds++; updateDisplay(); }
-
-function startTimer() {
-    running = true;
-    el('materia_select').disabled = true;
-    setVisible(['btn-pause', 'btn-stop'], true);
-    setVisible(['btn-start'], false);
-    interval = setInterval(tick, 1000);
+// Liga ou desliga a contagem
+function contar(ligar) {
+    clearInterval(relogio);
+    relogio = ligar ? setInterval(() => mostrarTempo(segundos + 1), 1000) : null;
+    botao('pause').textContent = ligar ? 'Pausar' : 'Continuar';
 }
 
-function pauseTimer() {
-    running = !running;
-    running ? (interval = setInterval(tick, 1000)) : clearInterval(interval);
-    el('btn-pause').textContent = running ? 'Pausar' : 'Continuar';
-}
-
-function stopTimer() {
-    clearInterval(interval);
-    running = false;
-    el('form_materia_id').value  = el('materia_select').value;
-    el('form_duracao_min').value = Math.max(1, Math.floor(seconds / 60));
-    setVisible(['btn-start', 'btn-pause', 'btn-stop'], false);
-    setVisible(['session-form'], true);
-}
-
-function cancelSession() {
-    seconds = 0; running = false;
-    clearInterval(interval);
-    updateDisplay();
-    el('materia_select').disabled = false;
-    el('btn-pause').textContent = 'Pausar';
-    setVisible(['btn-start'], true);
-    setVisible(['btn-pause', 'btn-stop', 'session-form'], false);
-}
-
-function updateDisplay() {
-    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-    const s = String(seconds % 60).padStart(2, '0');
-    el('timer-display').textContent = `${m}:${s}`;
+function mostrarTempo(novo) {
+    segundos = novo;
+    const partes = [Math.floor(segundos / 60), segundos % 60];
+    document.getElementById('tempo').textContent = partes.map(n => String(n).padStart(2, '0')).join(':');
 }
 
 // Sem matérias cadastradas, o cronômetro não existe na página
-if (el('btn-start')) {
-    el('btn-start').addEventListener('click', startTimer);
-    el('btn-pause').addEventListener('click', pauseTimer);
-    el('btn-stop').addEventListener('click', stopTimer);
-    el('btn-cancel').addEventListener('click', cancelSession);
+if (formulario) {
+    botao('start').addEventListener('click', () => { mudarEtapa('contando'); contar(true); });
+    botao('pause').addEventListener('click', () => contar(relogio === null));
+    botao('stop').addEventListener('click', () => {
+        contar(false);
+        formulario.duracao_min.value = Math.max(1, Math.floor(segundos / 60)); // no mínimo 1 minuto
+        mudarEtapa('salvando');
+    });
+    // Campos desativados não são enviados, então a matéria é liberada na hora de salvar
+    formulario.addEventListener('submit', () => { formulario.materia_id.disabled = false; });
+    botao('cancel').addEventListener('click', () => { mostrarTempo(0); mudarEtapa('parado'); });
 }

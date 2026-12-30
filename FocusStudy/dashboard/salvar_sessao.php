@@ -1,42 +1,18 @@
 <?php
-include('../config/sessao.php');
-include('../config/conexao.php');
-include('../config/csrf.php');
-include('../config/validacao.php');
-include('../config/conquistas.php');
+// Salva a sessão enviada pelo cronômetro do dashboard
+require '../config/inicio.php';
 
-if (!isset($_SESSION['usuario'])) {
-    header("Location: ../login/login.php");
-    exit;
+$usuario = exigir_login();
+exigir_formulario();
+
+$materia = post('materia_id');
+$hoje    = date('Y-m-d');
+
+// Ignora sessões inválidas ou de matérias que não são do usuário
+if (isset(materias_do_usuario($usuario)[$materia]) && !sessao_erro(post('duracao_min'), $hoje, post('anotacao'))) {
+    consultar("INSERT INTO sessoes_estudo (materia_id, usuario_id, duracao_min, data, anotacao) VALUES (?, ?, ?, ?, ?)",
+        $materia, $usuario, post('duracao_min'), $hoje, post('anotacao'));
+    verificar_conquistas($usuario);
 }
 
-csrf_verificar();
-
-$usuario_id  = $_SESSION['id_usuario'];
-$materia_id  = $_POST['materia_id']  ?? null;
-$duracao_min = (string) ($_POST['duracao_min'] ?? '');
-$anotacao    = trim((string) ($_POST['anotacao'] ?? ''));
-$data        = date('Y-m-d');
-
-if (!$materia_id || sessao_erro($duracao_min, $data, $anotacao)) {
-    header("Location: index.php");
-    exit;
-}
-
-$validMaterias = $conexao->prepare("SELECT id FROM materias WHERE id = ? AND usuario_id = ?");
-$validMaterias->bind_param("ii", $materia_id, $usuario_id);
-$validMaterias->execute();
-if ($validMaterias->get_result()->num_rows === 0) {
-    header("Location: index.php");
-    exit;
-}
-
-$stmt = $conexao->prepare("INSERT INTO sessoes_estudo (materia_id, usuario_id, duracao_min, data, anotacao) VALUES (?, ?, ?, ?, ?)");
-$stmt->bind_param("iiiss", $materia_id, $usuario_id, $duracao_min, $data, $anotacao);
-$stmt->execute();
- /** @see consquistas.php */
-verificar_conquistas($conexao, $usuario_id);
-
-header("Location: index.php");
-exit;
-?>
+redirecionar('index.php');

@@ -1,7 +1,6 @@
 <?php
-include('../config/sessao.php');
-session_destroy();
+// Encerra a sessão e volta para o login
+require '../config/inicio.php';
 
-header("Location: login.php");
-exit;
-?>
+session_destroy();
+redirecionar('login.php');

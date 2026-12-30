@@ -1,8 +1,5 @@
-// Mostra ou esconde as sessões de cada matéria
-function toggleAnotacoes(id) {
-    document.getElementById('anotacoes-' + id).classList.toggle('d-none');
-}
-
-document.querySelectorAll('[data-anotacoes]').forEach(botao => {
-    botao.addEventListener('click', () => toggleAnotacoes(botao.dataset.anotacoes));
+// O botão "Ver" mostra ou esconde a linha com as sessões da matéria
+document.querySelectorAll('[data-sessoes]').forEach(botao => {
+    const linha = document.getElementById('sessoes-' + botao.dataset.sessoes);
+    botao.addEventListener('click', () => linha.classList.toggle('d-none'));
 });

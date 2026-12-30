@@ -1,44 +1,16 @@
 <?php
-include('../config/sessao.php');
-include('../config/conexao.php');
-include('../config/csrf.php');
-include('../config/conquistas.php');
+// Conclui uma tarefa ou, com status=pendente, reabre
+require '../config/inicio.php';
 
-if (!isset($_SESSION['usuario'])) {
-    header("Location: ../login/login.php");
-    exit;
-}
+$usuario = exigir_login();
+exigir_formulario();
 
-csrf_verificar();
-
-$usuario_id = $_SESSION['id_usuario'];
-$tarefa_id  = $_POST['id'] ?? null;
-$status     = ($_POST['status'] ?? '') === 'pendente' ? 'pendente' : 'feita';
-
-if (!$tarefa_id) {
-    header("Location: ../dashboard/index.php");
-    exit;
-}
-
-$validacao = $conexao->prepare("
-    SELECT t.id FROM tarefas t
-    INNER JOIN materias m ON t.materia_id = m.id
+// A ligação com a matéria garante que só o dono altere a tarefa
+consultar("
+    UPDATE tarefas t INNER JOIN materias m ON t.materia_id = m.id
+    SET t.status = ?
     WHERE t.id = ? AND m.usuario_id = ?
-");
-$validacao->bind_param("ii", $tarefa_id, $usuario_id);
-$validacao->execute();
+", post('status') === 'pendente' ? 'pendente' : 'feita', (int) post('id'), $usuario);
 
-if ($validacao->get_result()->num_rows === 0) {
-    header("Location: ../dashboard/index.php");
-    exit;
-}
-
-$stmt = $conexao->prepare("UPDATE tarefas SET status = ? WHERE id = ?");
-$stmt->bind_param("si", $status, $tarefa_id);
-$stmt->execute();
-
-verificar_conquistas($conexao, $usuario_id);
-
-header("Location: ../dashboard/index.php#tarefas");
-exit;
-?>
+verificar_conquistas($usuario);
+redirecionar('../dashboard/index.php#tarefas');

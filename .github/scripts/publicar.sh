@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Envia FocusStudy/ para a pasta htdocs da hospedagem, por FTP com criptografia.
-# Não apaga nada no servidor e nunca toca em conexao.local.php nem em uploads/.
+# Nunca toca em conexao.local.php nem em uploads/. No servidor, só apaga os arquivos
+# listados no "rm" abaixo, que deixaram de existir no projeto.
 set -euo pipefail
 
 for nome in FTP_SERVIDOR FTP_USUARIO LFTP_PASSWORD; do
@@ -21,6 +22,8 @@ set net:max-retries 3
 set net:reconnect-interval-base 5
 cd /htdocs
 mirror --reverse --no-perms --verbose=1 --exclude ^config/conexao\.local --exclude ^uploads/ FocusStudy .
+rm -f config/csrf.php config/conquistas.php login/autenticar.php usuarios/salvar_usuario.php
+rm -f materias/cadastrar.php materias/salvar_materia.php tarefas/criar.php tarefas/salvar.php
 COMANDOS
 
 echo "Site atualizado."

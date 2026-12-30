@@ -1,7 +1,3 @@
 <?php
-include('config/sessao.php');
-session_destroy();
-
-header("Location: login/login.php");
-exit();
-?>
+// Entrada do site: encerra qualquer sessão aberta e leva ao login
+header("Location: login/logout.php");
