@@ -28,29 +28,34 @@ Foi desenvolvido como projeto acadêmico, com PHP e MySQL e sem framework de bac
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/previa/painel.png" alt="Painel com 17h 35min estudadas e 73% da meta"><br><b>Painel e meta</b><br>Total de horas, matérias estudadas e o progresso da sua meta em uma só tela.</td>
+    <td width="50%" valign="top"><img src="docs/previa/painel.png" alt="Painel com o total de horas, as horas da semana e o progresso da meta semanal"><br><b>Painel e meta semanal</b><br>Total de horas, matérias estudadas e o quanto falta para a meta desta semana.</td>
     <td width="50%" valign="top"><img src="docs/previa/cronometro.png" alt="Cronômetro em andamento, marcando 24:37"><br><b>Cronômetro de estudo</b><br>Inicie, pause e finalize a sessão, com uma anotação do que foi estudado.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/previa/tarefas.png" alt="Lista de tarefas com prioridades alta, média e baixa"><br><b>Tarefas</b><br>Prioridade e prazo por matéria, concluídas com um clique.</td>
+    <td width="50%" valign="top"><img src="docs/previa/tarefas.png" alt="Lista de tarefas com prioridades alta, média e baixa"><br><b>Tarefas</b><br>Prioridade e prazo por matéria. Conclua com um clique, edite ou reabra quando precisar.</td>
     <td width="50%" valign="top"><img src="docs/previa/materias.png" alt="Lista de matérias com as anotações das sessões abertas"><br><b>Matérias e anotações</b><br>Horas, arquivo de apoio (PDF ou imagem) e o histórico de anotações de cada matéria.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/previa/conquistas.png" alt="Conquistas, com 3 de 6 desbloqueadas"><br><b>Conquistas</b><br>Seis conquistas desbloqueadas automaticamente conforme você estuda.</td>
     <td width="50%" valign="top"><img src="docs/previa/celular.png" alt="Painel e lista de matérias em telas de celular"><br><b>Também no celular</b><br>Todas as telas se adaptam, e a tabela de matérias vira uma lista de cartões.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/previa/graficos.png" alt="Gráficos de horas por semana e por matéria"><br><b>Gráficos de horas</b><br>As últimas 8 semanas comparadas com a meta e o total de cada matéria.</td>
+    <td width="50%" valign="top"><img src="docs/previa/editar.png" alt="Formulário de edição de uma matéria"><br><b>Edição</b><br>Corrija nome, horas e arquivo de uma matéria, ou qualquer dado de uma tarefa.</td>
+  </tr>
 </table>
 
 - **Conta:** cadastro, login por sessão e edição de nome, e-mail e senha.
-- **Matérias:** podem começar com as horas que você já estudou e ter um arquivo PDF, JPG ou PNG de até 10 MB. A exclusão pede confirmação.
+- **Matérias:** podem começar com as horas que você já estudou e ter um arquivo PDF, JPG ou PNG de até 10 MB. Podem ser editadas, e a exclusão pede confirmação.
 - **Horas:** o total soma as horas informadas no cadastro das matérias e as sessões cronometradas.
-- **Tarefas:** ficam ordenadas pelo prazo e saem da lista quando concluídas.
+- **Meta semanal:** conta as sessões cronometradas de segunda a domingo e recomeça a cada semana.
+- **Tarefas:** ficam ordenadas pelo prazo e, quando concluídas, vão para uma lista separada, de onde podem ser reabertas.
 
 ## Como funciona
 
 1. **Crie sua conta** e entre no sistema.
 2. **Cadastre suas matérias**, com as horas já estudadas e um arquivo de apoio, se quiser.
-3. **Defina sua meta** de horas no painel.
+3. **Defina sua meta** de horas por semana no painel.
 4. **Inicie o cronômetro**, escolhendo a matéria. Ao finalizar, anote o que estudou.
 5. **Acompanhe o progresso** da meta, as tarefas pendentes e as conquistas.
 
@@ -69,7 +74,7 @@ Uma sessão de estudo do início ao fim, com o tempo acelerado:
 | 🏆 20 Horas Estudadas | Acumular 20 horas |
 | 🏆 Tarefa Concluída | Concluir a primeira tarefa |
 | 🏆 Anotador | Salvar 5 sessões com anotação |
-| 🏆 Meta Atingida | Atingir a meta de horas |
+| 🏆 Meta Atingida | Atingir a meta semanal de horas |
 
 As conquistas obtidas aparecem em **Configurações**, com a data em que foram desbloqueadas.
 

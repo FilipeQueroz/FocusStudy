@@ -43,6 +43,10 @@ $materias = $materias_stmt->get_result();
 
             <h3 class="mb-4">Nova Tarefa</h3>
 
+            <?php if (!empty($_SESSION['aviso'])): ?>
+                <div class="alert alert-danger" role="alert"><?= htmlspecialchars($_SESSION['aviso']) ?></div>
+            <?php endif; unset($_SESSION['aviso']) ?>
+
             <form action="salvar.php" method="POST">
                 <?= csrf_campo() ?>
 
@@ -58,7 +62,7 @@ $materias = $materias_stmt->get_result();
 
                 <div class="mb-3">
                     <label class="form-label">Título</label>
-                    <input type="text" name="titulo" class="form-control" required>
+                    <input type="text" name="titulo" class="form-control" maxlength="150" required>
                 </div>
 
                 <div class="mb-3">

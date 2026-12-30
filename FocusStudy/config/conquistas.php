@@ -1,4 +1,6 @@
 <?php
+include_once(__DIR__ . '/estatisticas.php');
+
 function verificar_conquistas($conexao, $uid) {
     $q = fn($sql) => call_user_func(function() use ($conexao, $sql, $uid) {
         $s = $conexao->prepare($sql);
@@ -14,6 +16,7 @@ function verificar_conquistas($conexao, $uid) {
     $tarefas   = $q("SELECT COUNT(*) as total FROM tarefas t INNER JOIN materias m ON t.materia_id = m.id WHERE m.usuario_id = ? AND t.status = 'feita'");
     $anotacoes = $q("SELECT COUNT(*) as total FROM sessoes_estudo WHERE usuario_id = ? AND anotacao != ''");
     $meta      = $q("SELECT meta_horas_semana as total FROM usuarios WHERE id = ?");
+    $semana    = minutos_da_semana($conexao, $uid) / 60;
 
     $ganhar = array_filter([
         1 => $sessoes  >= 1,
@@ -21,7 +24,7 @@ function verificar_conquistas($conexao, $uid) {
         3 => $horas    >= 20,
         4 => $tarefas  >= 1,
         5 => $anotacoes >= 5,
-        6 => $meta > 0 && $horas >= $meta,
+        6 => $meta > 0 && $semana >= $meta,
     ]);
 
     foreach (array_keys($ganhar) as $cid) {

@@ -19,6 +19,144 @@
     font-variant-numeric: tabular-nums;
 }
 
+details > summary {
+    cursor: pointer;
+    padding: .5rem 0;
+}
+
+/* Gráfico de horas por semana */
+.grafico-semanas {
+    --plot: 160px;
+    --rotulo: 1.75rem;
+    position: relative;
+}
+
+.grafico-semanas ol {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grafico-semanas li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.grafico-semanas .area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: calc(var(--plot) + 1.5rem);
+    border-bottom: 1px solid #ced4da;
+}
+
+.grafico-semanas .barra {
+    width: min(24px, 70%);
+    height: calc(var(--plot) * var(--altura));
+    background: #0d6efd;
+    border-radius: 4px 4px 0 0;
+}
+
+.grafico-semanas .valor {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2px;
+    padding: 0 2px;
+    background: #fff;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.grafico-semanas .rotulo {
+    display: block;
+    height: var(--rotulo);
+    padding-top: .25rem;
+    color: #6c757d;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.grafico-semanas .linha-meta {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--rotulo) + var(--plot) * var(--altura));
+    border-top: 2px dashed #6c757d;
+    pointer-events: none;
+}
+
+.grafico-semanas li:hover,
+.grafico-semanas li:focus {
+    background: #f1f3f5;
+    outline: none;
+}
+
+.grafico-semanas li:focus-visible {
+    outline: 2px solid #0d6efd;
+}
+
+.grafico-semanas li:hover::after,
+.grafico-semanas li:focus::after {
+    content: attr(data-dica);
+    position: absolute;
+    z-index: 3;
+    bottom: calc(var(--rotulo) + .5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: .25rem .5rem;
+    color: #fff;
+    background: #212529;
+    border-radius: 4px;
+    font-size: .8rem;
+    white-space: nowrap;
+}
+
+/* Nas pontas, a dica abre para dentro do gráfico */
+.grafico-semanas li:nth-child(-n+3)::after {
+    left: 0 !important;
+    transform: none !important;
+}
+
+.grafico-semanas li:nth-last-child(-n+3)::after {
+    left: auto !important;
+    right: 0;
+    transform: none !important;
+}
+
+/* Gráfico de horas por matéria */
+.grafico-materias {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grafico-materias li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 1rem;
+    margin-bottom: .75rem;
+    font-size: .9rem;
+}
+
+.grafico-materias .valor {
+    font-weight: 600;
+}
+
+.grafico-materias .barra {
+    grid-column: 1 / -1;
+    height: 12px;
+    background: #0d6efd;
+    border-radius: 0 4px 4px 0;
+}
+
 @media (max-width: 767.98px) {
     /* Botões com altura confortável para o toque */
     .btn,
@@ -39,6 +177,11 @@
 
     .btn-sm {
         min-width: 44px;
+    }
+
+    /* Não cabe na coluna estreita; o valor já aparece no topo do painel */
+    .grafico-semanas .valor-atual {
+        display: none;
     }
 
     /* A tabela de matérias vira uma lista de cartões */

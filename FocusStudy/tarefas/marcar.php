@@ -13,6 +13,7 @@ csrf_verificar();
 
 $usuario_id = $_SESSION['id_usuario'];
 $tarefa_id  = $_POST['id'] ?? null;
+$status     = ($_POST['status'] ?? '') === 'pendente' ? 'pendente' : 'feita';
 
 if (!$tarefa_id) {
     header("Location: ../dashboard/index.php");
@@ -32,12 +33,12 @@ if ($validacao->get_result()->num_rows === 0) {
     exit;
 }
 
-$stmt = $conexao->prepare("UPDATE tarefas SET status = 'feita' WHERE id = ?");
-$stmt->bind_param("i", $tarefa_id);
+$stmt = $conexao->prepare("UPDATE tarefas SET status = ? WHERE id = ?");
+$stmt->bind_param("si", $status, $tarefa_id);
 $stmt->execute();
 
 verificar_conquistas($conexao, $usuario_id);
 
-header("Location: ../dashboard/index.php");
+header("Location: ../dashboard/index.php#tarefas");
 exit;
 ?>

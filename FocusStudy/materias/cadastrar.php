@@ -36,30 +36,23 @@ if (!isset($_SESSION['usuario'])) {
                 <?= csrf_campo() ?>
 
                 <div class="mb-3">
-                    <label>Nome da Matéria</label>
-                    <input type="text" name="nome" class="form-control" required>
+                    <label for="nome">Nome da Matéria</label>
+                    <input type="text" name="nome" id="nome" class="form-control" maxlength="100" required>
                 </div>
 
                 <div class="mb-3">
-                    <label>Horas Estudadas</label>
-                    <input type="number" name="horas" class="form-control" required>
+                    <label for="horas">Horas Estudadas</label>
+                    <input type="number" name="horas" id="horas" class="form-control" min="0" max="100000" required>
                 </div>
 
                 <div class="mb-3">
-                    <label for="conteudo">Arquivo (opcional)</label>
-                    <input type="file" name="conteudo" id="conteudo" class="form-control"
-                           accept=".<?= implode(',.', UPLOAD_EXTENSOES) ?>"
-                           data-limite="<?= upload_limite() ?>"
-                           data-erro-tipo="<?= htmlspecialchars(UPLOAD_ERRO_TIPO) ?>"
-                           data-erro-tamanho="<?= htmlspecialchars(upload_erro_tamanho()) ?>"
-                           aria-describedby="conteudo-erro conteudo-ajuda">
-                    <div id="conteudo-erro" class="invalid-feedback" role="alert"></div>
-                    <div id="conteudo-ajuda" class="form-text">
-                        Tipos aceitos: PDF, JPG, JPEG e PNG. Tamanho máximo: <?= upload_limite_texto() ?>.
-                    </div>
+<?= upload_campo('Arquivo (opcional)') ?>
                 </div>
 
-                <button class="btn btn-success">Salvar</button>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success">Salvar</button>
+                    <a href="listar.php" class="btn btn-secondary">Cancelar</a>
+                </div>
 
             </form>
 

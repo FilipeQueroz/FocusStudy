@@ -2,6 +2,7 @@
 include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
+include('../config/validacao.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -10,26 +11,20 @@ if (!isset($_SESSION['usuario'])) {
 
 csrf_verificar();
 
+function recusar($mensagem) {
+    $_SESSION['aviso'] = $mensagem;
+    header("Location: criar.php");
+    exit;
+}
+
 $usuario_id = $_SESSION['id_usuario'];
-$materia_id = $_POST['materia_id'] ?? null;
-$titulo     = $_POST['titulo'] ?? '';
+$materia_id = (int) ($_POST['materia_id'] ?? 0);
+$titulo     = trim((string) ($_POST['titulo'] ?? ''));
 $prioridade = $_POST['prioridade'] ?? 'media';
-$prazo      = ($_POST['prazo'] ?? '') ?: null;
+$prazo      = ((string) ($_POST['prazo'] ?? '')) ?: null;
 
-if (!$materia_id || !$titulo) {
-    header("Location: criar.php");
-    exit;
-}
-
-
-$validacao = $conexao->prepare("SELECT id FROM materias WHERE id = ? AND usuario_id = ?");
-$validacao->bind_param("ii", $materia_id, $usuario_id);
-$validacao->execute();
-
-if ($validacao->get_result()->num_rows === 0) {
-    header("Location: criar.php");
-    exit;
-}
+if (!materia_pertence($conexao, $materia_id, $usuario_id)) recusar("Escolha uma matéria.");
+if ($erro = tarefa_erro($titulo, $prioridade, $prazo)) recusar($erro);
 
 // Inserir tarefa
 $stmt = $conexao->prepare("INSERT INTO tarefas (materia_id, titulo, prioridade, prazo) VALUES (?, ?, ?, ?)");

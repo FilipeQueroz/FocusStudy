@@ -31,29 +31,34 @@ It was built as an academic project with PHP and MySQL, without a back-end frame
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="../docs/previa/painel.png" alt="Dashboard showing 17h 35min studied and 73% of the goal"><br><b>Dashboard and goal</b><br>Total hours, subjects studied and progress towards your goal on one screen.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/painel.png" alt="Dashboard with total hours, hours this week and weekly goal progress"><br><b>Dashboard and weekly goal</b><br>Total hours, subjects studied and how far you are from this week's goal.</td>
     <td width="50%" valign="top"><img src="../docs/previa/cronometro.png" alt="Study timer running at 24:37"><br><b>Study timer</b><br>Start, pause and finish a session, then add an optional note about what you studied.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="../docs/previa/tarefas.png" alt="Task list with high, medium and low priorities"><br><b>Tasks</b><br>Priority and optional due date for each subject, completed in one click.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/tarefas.png" alt="Task list with high, medium and low priorities"><br><b>Tasks</b><br>Priority and optional due date for each subject. Complete in one click, edit or reopen when needed.</td>
     <td width="50%" valign="top"><img src="../docs/previa/materias.png" alt="Subject list with session notes expanded"><br><b>Subjects and notes</b><br>Hours, one optional file (PDF, JPG or PNG, up to 10 MB) and the note history of each subject.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="../docs/previa/conquistas.png" alt="Achievements, 3 of 6 unlocked"><br><b>Achievements</b><br>Six achievements unlocked automatically as you study.</td>
     <td width="50%" valign="top"><img src="../docs/previa/celular.png" alt="Dashboard and subject list on phone screens"><br><b>On your phone too</b><br>Every screen adapts, and the subject table becomes a list of cards.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="../docs/previa/graficos.png" alt="Charts of hours by week and by subject"><br><b>Hours charts</b><br>The last 8 weeks compared with your goal, and the total for each subject.</td>
+    <td width="50%" valign="top"><img src="../docs/previa/editar.png" alt="Form for editing a subject"><br><b>Editing</b><br>Fix a subject's name, hours and file, or any detail of a task.</td>
+  </tr>
 </table>
 
 - **Account:** sign-up, session-based login, and editing of name, email and password.
-- **Subjects:** can start with the hours you have already studied. Deleting one asks for confirmation.
+- **Subjects:** can start with the hours you have already studied. They can be edited, and deleting one asks for confirmation.
 - **Hours:** the total adds the hours entered when creating subjects to the timed sessions.
-- **Tasks:** sorted by due date and removed from the list once completed.
+- **Weekly goal:** counts timed sessions from Monday to Sunday and starts over every week.
+- **Tasks:** sorted by due date. Completed tasks move to a separate list, where they can be reopened.
 
 ## How it works
 
 1. **Create an account** and log in.
 2. **Add your subjects**, with the hours already studied and a supporting file if you like.
-3. **Set your hours goal** on the dashboard.
+3. **Set your weekly hours goal** on the dashboard.
 4. **Start the timer** after choosing a subject. When you finish, write down what you studied.
 5. **Follow your progress** towards the goal, your pending tasks and your achievements.
 
@@ -72,7 +77,7 @@ A study session from start to finish, with time sped up:
 | 🏆 20 Horas Estudadas (20 Hours Studied) | Reach 20 hours in total |
 | 🏆 Tarefa Concluída (Task Completed) | Complete your first task |
 | 🏆 Anotador (Note Taker) | Save 5 sessions with a note |
-| 🏆 Meta Atingida (Goal Reached) | Reach your hours goal |
+| 🏆 Meta Atingida (Goal Reached) | Reach your weekly hours goal |
 
 Unlocked achievements appear under **Configurações** (Settings), with the date you earned them.
 
@@ -147,7 +152,7 @@ erDiagram
 
 | Table | Contents |
 | --- | --- |
-| `usuarios` | Accounts and hours goal |
+| `usuarios` | Accounts and weekly hours goal |
 | `materias` | Each user's subjects |
 | `sessoes_estudo` | Duration, date and note of each session |
 | `tarefas` | Tasks for each subject |

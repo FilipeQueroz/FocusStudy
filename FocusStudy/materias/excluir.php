@@ -2,6 +2,7 @@
 include('../config/sessao.php');
 include('../config/conexao.php');
 include('../config/csrf.php');
+include('../config/upload.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -22,16 +23,14 @@ if ($confirmado) {
     $stmt = $conexao->prepare("SELECT conteudo FROM materias WHERE id = ? AND usuario_id = ?");
     $stmt->bind_param("ii", $id, $id_usuario);
     $stmt->execute();
-    $arquivo = basename($stmt->get_result()->fetch_assoc()['conteudo'] ?? '');
+    $arquivo = $stmt->get_result()->fetch_assoc()['conteudo'] ?? '';
 
     $stmt = $conexao->prepare("DELETE FROM materias WHERE id = ? AND usuario_id = ?");
     $stmt->bind_param("ii", $id, $id_usuario);
     $stmt->execute();
 
     // O arquivo da matéria é apagado junto com ela
-    if ($arquivo !== '' && is_file("../uploads/$arquivo")) {
-        unlink("../uploads/$arquivo");
-    }
+    upload_apagar($arquivo);
 
     header("Location: listar.php");
     exit;

@@ -4,17 +4,18 @@
 
 <p align="center"><b>Português</b> · <a href="README.en.md">English</a> · <a href="../README.md">Página inicial</a></p>
 
-Sistema web para gerenciar e acompanhar estudos pessoais: organize matérias, cronometre sessões de estudo, controle tarefas, defina uma meta de horas e desbloqueie conquistas.
+Sistema web para gerenciar e acompanhar estudos pessoais: organize matérias, cronometre sessões de estudo, controle tarefas, defina uma meta semanal de horas e desbloqueie conquistas.
 
 Projeto acadêmico desenvolvido em PHP e MySQL.
 
 ## Funcionalidades
 
 - **Contas de usuário:** cadastro, login por sessão, senhas com hash e edição de nome, e-mail e senha.
-- **Matérias:** cadastro com horas já estudadas e um arquivo opcional (PDF, JPG ou PNG, de até 10 MB), listagem e exclusão com confirmação.
+- **Matérias:** cadastro com horas já estudadas e um arquivo opcional (PDF, JPG ou PNG, de até 10 MB), listagem, edição e exclusão com confirmação.
 - **Sessões de estudo:** cronômetro com pausa no dashboard e anotação opcional ao salvar.
-- **Tarefas:** vinculadas a uma matéria, com prioridade (baixa, média ou alta) e prazo.
-- **Meta de horas:** barra de progresso baseada no total de horas registradas.
+- **Tarefas:** vinculadas a uma matéria, com prioridade (baixa, média ou alta) e prazo. Podem ser editadas, concluídas e reabertas.
+- **Meta semanal:** barra de progresso com as sessões cronometradas de segunda a domingo.
+- **Gráficos:** horas das últimas 8 semanas e total por matéria.
 - **Conquistas:** desbloqueadas automaticamente conforme o uso.
 
 | Conquista | Como desbloquear |
@@ -24,19 +25,19 @@ Projeto acadêmico desenvolvido em PHP e MySQL.
 | 20 Horas Estudadas | Acumular 20 horas |
 | Tarefa Concluída | Concluir a primeira tarefa |
 | Anotador | Salvar 5 sessões com anotação |
-| Meta Atingida | Atingir a meta de horas |
+| Meta Atingida | Atingir a meta semanal de horas |
 
 ## Telas
 
 Imagens com dados de exemplo.
 
-**Dashboard:** horas, meta, cronômetro e tarefas.
+**Dashboard:** horas, meta semanal, cronômetro, tarefas e gráficos.
 
-![Dashboard com total de horas, progresso da meta, cronômetro e tarefas](../docs/telas/dashboard.png)
+![Dashboard com total de horas, horas da semana e progresso da meta semanal](../docs/telas/dashboard.png)
 
 **Matérias:** horas, arquivo e anotações das sessões.
 
-![Lista de matérias com as anotações de uma sessão abertas](../docs/telas/materias.png)
+![Lista de matérias com horas, anotações e os botões de editar e excluir](../docs/telas/materias.png)
 
 **Configurações e conquistas**
 
@@ -104,7 +105,7 @@ O servidor precisa de permissão de escrita em `FocusStudy/uploads/` para recebe
 
 | Tabela | Conteúdo |
 | --- | --- |
-| `usuarios` | Contas e meta de horas |
+| `usuarios` | Contas e meta semanal de horas |
 | `materias` | Matérias de cada usuário |
 | `sessoes_estudo` | Duração, data e anotação de cada sessão |
 | `tarefas` | Tarefas de cada matéria |

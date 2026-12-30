@@ -1,6 +1,7 @@
 <?php
 include('../config/sessao.php');
 include('../config/conexao.php');
+include('../config/estatisticas.php');
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login/login.php");
@@ -60,14 +61,14 @@ $resultado = $stmt->get_result();
 
         //CONSULTA PARA HORAS DE SESSÕES E ANOTAÇÕES POR MATÉRIA
             $h = $conexao->prepare("
-                SELECT ROUND(SUM(duracao_min) / 60, 1) AS total
+                SELECT COALESCE(SUM(duracao_min), 0) AS total
                 FROM sessoes_estudo
                 WHERE materia_id = ? AND usuario_id = ?
             ");
             $h->bind_param("ii", $materia['id'], $id_usuario);
             $h->execute();
-            $horas_sessoes = $h->get_result()->fetch_assoc()['total'] ?? 0;
-            $horas_total   = round($materia['horas'] + $horas_sessoes, 1);
+            $min_sessoes = $h->get_result()->fetch_assoc()['total'];
+            $tempo_total = tempo_texto($materia['horas'] * 60 + $min_sessoes);
 
             $s = $conexao->prepare("
                 SELECT data, duracao_min, anotacao
@@ -82,7 +83,7 @@ $resultado = $stmt->get_result();
 
         <tr>
             <td class="titulo-cartao quebra-texto"><?= htmlspecialchars($materia['nome']) ?></td>
-            <td data-rotulo="Suas horas"><?= $horas_total ?>h</td>
+            <td data-rotulo="Suas horas"><?= $tempo_total ?></td>
             <td data-rotulo="Arquivo">
                 <?php if ($materia['conteudo']): ?>
                     <a href="arquivo.php?id=<?= $materia['id'] ?>" target="_blank" class="btn btn-success btn-sm">Abrir</a>
@@ -100,7 +101,10 @@ $resultado = $stmt->get_result();
                 <?php endif ?>
             </td>
             <td data-rotulo="Ações">
-                <a href="excluir.php?id=<?= $materia['id'] ?>" class="btn btn-danger btn-sm">Excluir</a>
+                <div class="d-flex gap-2">
+                    <a href="editar.php?id=<?= $materia['id'] ?>" class="btn btn-primary btn-sm">Editar</a>
+                    <a href="excluir.php?id=<?= $materia['id'] ?>" class="btn btn-danger btn-sm">Excluir</a>
+                </div>
             </td>
         </tr>
 
